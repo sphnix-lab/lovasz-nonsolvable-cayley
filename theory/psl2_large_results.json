@@ -1,0 +1,991 @@
+{
+  "generatedAt": "2026-12-08T16:53:51.129Z",
+  "groups": [
+    {
+      "q": 11,
+      "groupName": "PSL(2,11)",
+      "order": 660,
+      "borelOrder": 55,
+      "borelIndex": 12,
+      "twoPointStabOrder": 5,
+      "borelLiftTests": [
+        {
+          "label": "B11_(5,5)+out_0",
+          "rank": 3,
+          "degree": 5,
+          "fiberDegree": 4,
+          "orders": [
+            5,
+            5,
+            2
+          ],
+          "wOrder": 2,
+          "ok": true,
+          "isBipartiteFiber": false,
+          "uniqueFiberPathsSolved": 11,
+          "borelProfile": {
+            "numSegments": 12,
+            "revisitsPerCoset": 1,
+            "maxSeg": 55,
+            "avgSeg": 55,
+            "is1Pass": true
+          },
+          "elapsedMs": 7
+        },
+        {
+          "label": "B11_(5,5)+out_1",
+          "rank": 3,
+          "degree": 6,
+          "fiberDegree": 4,
+          "orders": [
+            5,
+            5,
+            3
+          ],
+          "wOrder": 3,
+          "ok": true,
+          "isBipartiteFiber": false,
+          "uniqueFiberPathsSolved": 11,
+          "borelProfile": {
+            "numSegments": 12,
+            "revisitsPerCoset": 1,
+            "maxSeg": 55,
+            "avgSeg": 55,
+            "is1Pass": true
+          },
+          "elapsedMs": 2
+        },
+        {
+          "label": "B11_(5,5)+out_2",
+          "rank": 3,
+          "degree": 6,
+          "fiberDegree": 4,
+          "orders": [
+            5,
+            5,
+            5
+          ],
+          "wOrder": 5,
+          "ok": true,
+          "isBipartiteFiber": false,
+          "uniqueFiberPathsSolved": 11,
+          "borelProfile": {
+            "numSegments": 12,
+            "revisitsPerCoset": 1,
+            "maxSeg": 55,
+            "avgSeg": 55,
+            "is1Pass": true
+          },
+          "elapsedMs": 2
+        },
+        {
+          "label": "B11_(5,5)+inv_3",
+          "rank": 3,
+          "degree": 5,
+          "fiberDegree": 4,
+          "orders": [
+            5,
+            5,
+            2
+          ],
+          "wOrder": 2,
+          "ok": true,
+          "isBipartiteFiber": false,
+          "uniqueFiberPathsSolved": 11,
+          "borelProfile": {
+            "numSegments": 12,
+            "revisitsPerCoset": 1,
+            "maxSeg": 55,
+            "avgSeg": 55,
+            "is1Pass": true
+          },
+          "elapsedMs": 3
+        },
+        {
+          "label": "B11_(5,5)+inv_4",
+          "rank": 3,
+          "degree": 5,
+          "fiberDegree": 4,
+          "orders": [
+            5,
+            5,
+            2
+          ],
+          "wOrder": 2,
+          "ok": true,
+          "isBipartiteFiber": false,
+          "uniqueFiberPathsSolved": 11,
+          "borelProfile": {
+            "numSegments": 12,
+            "revisitsPerCoset": 1,
+            "maxSeg": 55,
+            "avgSeg": 55,
+            "is1Pass": true
+          },
+          "elapsedMs": 2
+        },
+        {
+          "label": "B11_(5,5)+inv_5",
+          "rank": 3,
+          "degree": 5,
+          "fiberDegree": 4,
+          "orders": [
+            5,
+            5,
+            2
+          ],
+          "wOrder": 2,
+          "ok": true,
+          "isBipartiteFiber": false,
+          "uniqueFiberPathsSolved": 11,
+          "borelProfile": {
+            "numSegments": 12,
+            "revisitsPerCoset": 1,
+            "maxSeg": 55,
+            "avgSeg": 55,
+            "is1Pass": true
+          },
+          "elapsedMs": 2
+        },
+        {
+          "label": "B11_(5,5)+inv_6",
+          "rank": 3,
+          "degree": 5,
+          "fiberDegree": 4,
+          "orders": [
+            5,
+            5,
+            2
+          ],
+          "wOrder": 2,
+          "ok": true,
+          "isBipartiteFiber": false,
+          "uniqueFiberPathsSolved": 11,
+          "borelProfile": {
+            "numSegments": 12,
+            "revisitsPerCoset": 1,
+            "maxSeg": 55,
+            "avgSeg": 55,
+            "is1Pass": true
+          },
+          "elapsedMs": 1
+        }
+      ],
+      "borelLiftSummary": {
+        "tested": 7,
+        "succeeded": 7,
+        "all1Pass": true
+      },
+      "sparseNonBorelTests": [
+        {
+          "label": "cubic_rank2_(2,3)_0",
+          "rank": 2,
+          "degree": 3,
+          "orders": [
+            2,
+            3
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 6,
+          "borelProfile": {
+            "numSegments": 660,
+            "revisitsPerCoset": 55,
+            "maxSeg": 1,
+            "avgSeg": 1,
+            "is1Pass": false
+          }
+        },
+        {
+          "label": "cubic_rank2_(2,3)_1",
+          "rank": 2,
+          "degree": 3,
+          "orders": [
+            2,
+            3
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 6,
+          "borelProfile": {
+            "numSegments": 660,
+            "revisitsPerCoset": 55,
+            "maxSeg": 1,
+            "avgSeg": 1,
+            "is1Pass": false
+          }
+        },
+        {
+          "label": "cubic_rank2_(2,5)_2",
+          "rank": 2,
+          "degree": 3,
+          "orders": [
+            5,
+            2
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 4,
+          "borelProfile": {
+            "numSegments": 660,
+            "revisitsPerCoset": 55,
+            "maxSeg": 1,
+            "avgSeg": 1,
+            "is1Pass": false
+          }
+        },
+        {
+          "label": "cubic_rank2_(2,5)_3",
+          "rank": 2,
+          "degree": 3,
+          "orders": [
+            2,
+            5
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 4,
+          "borelProfile": {
+            "numSegments": 660,
+            "revisitsPerCoset": 55,
+            "maxSeg": 1,
+            "avgSeg": 1,
+            "is1Pass": false
+          }
+        },
+        {
+          "label": "cubic_3inv_(2,2,2)_4",
+          "rank": 3,
+          "degree": 3,
+          "orders": [
+            2,
+            2,
+            2
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 3,
+          "borelProfile": {
+            "numSegments": 660,
+            "revisitsPerCoset": 55,
+            "maxSeg": 1,
+            "avgSeg": 1,
+            "is1Pass": false
+          }
+        },
+        {
+          "label": "cubic_3inv_(2,2,2)_5",
+          "rank": 3,
+          "degree": 3,
+          "orders": [
+            2,
+            2,
+            2
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 2,
+          "borelProfile": {
+            "numSegments": 660,
+            "revisitsPerCoset": 55,
+            "maxSeg": 1,
+            "avgSeg": 1,
+            "is1Pass": false
+          }
+        },
+        {
+          "label": "quartic_rank2_(3,5)_6",
+          "rank": 2,
+          "degree": 4,
+          "orders": [
+            5,
+            3
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 1,
+          "borelProfile": {
+            "numSegments": 660,
+            "revisitsPerCoset": 55,
+            "maxSeg": 1,
+            "avgSeg": 1,
+            "is1Pass": false
+          }
+        },
+        {
+          "label": "quartic_rank2_(3,5)_7",
+          "rank": 2,
+          "degree": 4,
+          "orders": [
+            3,
+            5
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 2,
+          "borelProfile": {
+            "numSegments": 660,
+            "revisitsPerCoset": 55,
+            "maxSeg": 1,
+            "avgSeg": 1,
+            "is1Pass": false
+          }
+        }
+      ],
+      "sparseSummary": {
+        "tested": 8,
+        "succeeded": 8
+      }
+    },
+    {
+      "q": 13,
+      "groupName": "PSL(2,13)",
+      "order": 1092,
+      "borelOrder": 78,
+      "borelIndex": 14,
+      "twoPointStabOrder": 6,
+      "borelLiftTests": [
+        {
+          "label": "B13_BIP_(6,6)+inv_0",
+          "rank": 3,
+          "degree": 5,
+          "fiberDegree": 4,
+          "orders": [
+            6,
+            6,
+            2
+          ],
+          "wOrder": 2,
+          "ok": true,
+          "isBipartiteFiber": true,
+          "uniqueFiberPathsSolved": 9,
+          "borelProfile": {
+            "numSegments": 14,
+            "revisitsPerCoset": 1,
+            "maxSeg": 78,
+            "avgSeg": 78,
+            "is1Pass": true
+          },
+          "elapsedMs": 5
+        },
+        {
+          "label": "B13_BIP_(6,6)+inv_1",
+          "rank": 3,
+          "degree": 5,
+          "fiberDegree": 4,
+          "orders": [
+            6,
+            6,
+            2
+          ],
+          "wOrder": 2,
+          "ok": true,
+          "isBipartiteFiber": true,
+          "uniqueFiberPathsSolved": 9,
+          "borelProfile": {
+            "numSegments": 14,
+            "revisitsPerCoset": 1,
+            "maxSeg": 78,
+            "avgSeg": 78,
+            "is1Pass": true
+          },
+          "elapsedMs": 2
+        },
+        {
+          "label": "B13_BIP_CUBIC_(6,2)+out_2",
+          "rank": 3,
+          "degree": 5,
+          "fiberDegree": 3,
+          "orders": [
+            6,
+            2,
+            6
+          ],
+          "wOrder": 6,
+          "ok": true,
+          "isBipartiteFiber": true,
+          "uniqueFiberPathsSolved": 13,
+          "borelProfile": {
+            "numSegments": 14,
+            "revisitsPerCoset": 1,
+            "maxSeg": 78,
+            "avgSeg": 78,
+            "is1Pass": true
+          },
+          "elapsedMs": 15
+        },
+        {
+          "label": "B13_BIP_CUBIC_(6,2)+out_3",
+          "rank": 3,
+          "degree": 5,
+          "fiberDegree": 3,
+          "orders": [
+            6,
+            2,
+            3
+          ],
+          "wOrder": 3,
+          "ok": true,
+          "isBipartiteFiber": true,
+          "uniqueFiberPathsSolved": 9,
+          "borelProfile": {
+            "numSegments": 14,
+            "revisitsPerCoset": 1,
+            "maxSeg": 78,
+            "avgSeg": 78,
+            "is1Pass": true
+          },
+          "elapsedMs": 5
+        },
+        {
+          "label": "B13_NONBIP_(6,3)+inv_4",
+          "rank": 3,
+          "degree": 5,
+          "fiberDegree": 4,
+          "orders": [
+            6,
+            3,
+            2
+          ],
+          "wOrder": 2,
+          "ok": true,
+          "isBipartiteFiber": false,
+          "uniqueFiberPathsSolved": 14,
+          "borelProfile": {
+            "numSegments": 14,
+            "revisitsPerCoset": 1,
+            "maxSeg": 78,
+            "avgSeg": 78,
+            "is1Pass": true
+          },
+          "elapsedMs": 6
+        },
+        {
+          "label": "B13_NONBIP_(6,3)+inv_5",
+          "rank": 3,
+          "degree": 5,
+          "fiberDegree": 4,
+          "orders": [
+            6,
+            3,
+            2
+          ],
+          "wOrder": 2,
+          "ok": true,
+          "isBipartiteFiber": false,
+          "uniqueFiberPathsSolved": 14,
+          "borelProfile": {
+            "numSegments": 14,
+            "revisitsPerCoset": 1,
+            "maxSeg": 78,
+            "avgSeg": 78,
+            "is1Pass": true
+          },
+          "elapsedMs": 3
+        },
+        {
+          "label": "B13_NONBIP_CUBIC_(3,2)+out_6",
+          "rank": 3,
+          "degree": 5,
+          "fiberDegree": 3,
+          "orders": [
+            3,
+            2,
+            6
+          ],
+          "wOrder": 6,
+          "ok": true,
+          "isBipartiteFiber": false,
+          "uniqueFiberPathsSolved": 14,
+          "borelProfile": {
+            "numSegments": 14,
+            "revisitsPerCoset": 1,
+            "maxSeg": 78,
+            "avgSeg": 78,
+            "is1Pass": true
+          },
+          "elapsedMs": 17
+        },
+        {
+          "label": "B13_NONBIP_CUBIC_(3,2)+out_7",
+          "rank": 3,
+          "degree": 5,
+          "fiberDegree": 3,
+          "orders": [
+            3,
+            2,
+            3
+          ],
+          "wOrder": 3,
+          "ok": true,
+          "isBipartiteFiber": false,
+          "uniqueFiberPathsSolved": 14,
+          "borelProfile": {
+            "numSegments": 14,
+            "revisitsPerCoset": 1,
+            "maxSeg": 78,
+            "avgSeg": 78,
+            "is1Pass": true
+          },
+          "elapsedMs": 16
+        }
+      ],
+      "borelLiftSummary": {
+        "tested": 8,
+        "succeeded": 8,
+        "all1Pass": true
+      },
+      "sparseNonBorelTests": [
+        {
+          "label": "cubic_rank2_(2,3)_0",
+          "rank": 2,
+          "degree": 3,
+          "orders": [
+            2,
+            3
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 6,
+          "borelProfile": {
+            "numSegments": 1092,
+            "revisitsPerCoset": 78,
+            "maxSeg": 1,
+            "avgSeg": 1,
+            "is1Pass": false
+          }
+        },
+        {
+          "label": "cubic_rank2_(2,3)_1",
+          "rank": 2,
+          "degree": 3,
+          "orders": [
+            3,
+            2
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 8,
+          "borelProfile": {
+            "numSegments": 1092,
+            "revisitsPerCoset": 78,
+            "maxSeg": 1,
+            "avgSeg": 1,
+            "is1Pass": false
+          }
+        },
+        {
+          "label": "cubic_rank2_(2,7)_2",
+          "rank": 2,
+          "degree": 3,
+          "orders": [
+            7,
+            2
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 6,
+          "borelProfile": {
+            "numSegments": 1092,
+            "revisitsPerCoset": 78,
+            "maxSeg": 1,
+            "avgSeg": 1,
+            "is1Pass": false
+          }
+        },
+        {
+          "label": "cubic_rank2_(2,7)_3",
+          "rank": 2,
+          "degree": 3,
+          "orders": [
+            2,
+            7
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 3,
+          "borelProfile": {
+            "numSegments": 1092,
+            "revisitsPerCoset": 78,
+            "maxSeg": 1,
+            "avgSeg": 1,
+            "is1Pass": false
+          }
+        },
+        {
+          "label": "cubic_3inv_(2,2,2)_4",
+          "rank": 3,
+          "degree": 3,
+          "orders": [
+            2,
+            2,
+            2
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 4,
+          "borelProfile": {
+            "numSegments": 357,
+            "revisitsPerCoset": 25.5,
+            "maxSeg": 12,
+            "avgSeg": 3.06,
+            "is1Pass": false
+          }
+        },
+        {
+          "label": "cubic_3inv_(2,2,2)_5",
+          "rank": 3,
+          "degree": 3,
+          "orders": [
+            2,
+            2,
+            2
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 5,
+          "borelProfile": {
+            "numSegments": 1092,
+            "revisitsPerCoset": 78,
+            "maxSeg": 1,
+            "avgSeg": 1,
+            "is1Pass": false
+          }
+        },
+        {
+          "label": "quartic_rank2_(3,7)_6",
+          "rank": 2,
+          "degree": 4,
+          "orders": [
+            7,
+            3
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 3,
+          "borelProfile": {
+            "numSegments": 1092,
+            "revisitsPerCoset": 78,
+            "maxSeg": 1,
+            "avgSeg": 1,
+            "is1Pass": false
+          }
+        },
+        {
+          "label": "quartic_rank2_(3,7)_7",
+          "rank": 2,
+          "degree": 4,
+          "orders": [
+            3,
+            7
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 2,
+          "borelProfile": {
+            "numSegments": 539,
+            "revisitsPerCoset": 38.5,
+            "maxSeg": 3,
+            "avgSeg": 2.03,
+            "is1Pass": false
+          }
+        }
+      ],
+      "sparseSummary": {
+        "tested": 8,
+        "succeeded": 8
+      }
+    },
+    {
+      "q": 16,
+      "groupName": "PSL(2,16)",
+      "order": 4080,
+      "borelOrder": 240,
+      "borelIndex": 17,
+      "twoPointStabOrder": 15,
+      "borelLiftTests": [
+        {
+          "label": "B16_CUBIC_(2,15)+inv_0",
+          "rank": 3,
+          "degree": 4,
+          "fiberDegree": 3,
+          "orders": [
+            2,
+            15,
+            2
+          ],
+          "wOrder": 2,
+          "ok": true,
+          "isBipartiteFiber": false,
+          "uniqueFiberPathsSolved": 17,
+          "borelProfile": {
+            "numSegments": 17,
+            "revisitsPerCoset": 1,
+            "maxSeg": 240,
+            "avgSeg": 240,
+            "is1Pass": true
+          },
+          "elapsedMs": 30
+        },
+        {
+          "label": "B16_CUBIC_(2,15)+inv_1",
+          "rank": 3,
+          "degree": 4,
+          "fiberDegree": 3,
+          "orders": [
+            2,
+            15,
+            2
+          ],
+          "wOrder": 2,
+          "ok": true,
+          "isBipartiteFiber": false,
+          "uniqueFiberPathsSolved": 17,
+          "borelProfile": {
+            "numSegments": 17,
+            "revisitsPerCoset": 1,
+            "maxSeg": 240,
+            "avgSeg": 240,
+            "is1Pass": true
+          },
+          "elapsedMs": 12
+        },
+        {
+          "label": "B16_(15,15)+inv_2",
+          "rank": 3,
+          "degree": 5,
+          "fiberDegree": 4,
+          "orders": [
+            15,
+            15,
+            2
+          ],
+          "wOrder": 2,
+          "ok": true,
+          "isBipartiteFiber": false,
+          "uniqueFiberPathsSolved": 17,
+          "borelProfile": {
+            "numSegments": 17,
+            "revisitsPerCoset": 1,
+            "maxSeg": 240,
+            "avgSeg": 240,
+            "is1Pass": true
+          },
+          "elapsedMs": 22
+        },
+        {
+          "label": "B16_(15,15)+inv_3",
+          "rank": 3,
+          "degree": 5,
+          "fiberDegree": 4,
+          "orders": [
+            15,
+            15,
+            2
+          ],
+          "wOrder": 2,
+          "ok": true,
+          "isBipartiteFiber": false,
+          "uniqueFiberPathsSolved": 17,
+          "borelProfile": {
+            "numSegments": 17,
+            "revisitsPerCoset": 1,
+            "maxSeg": 240,
+            "avgSeg": 240,
+            "is1Pass": true
+          },
+          "elapsedMs": 11
+        },
+        {
+          "label": "B16_(15,5)+out_4",
+          "rank": 3,
+          "degree": 6,
+          "fiberDegree": 4,
+          "orders": [
+            15,
+            5,
+            15
+          ],
+          "wOrder": 15,
+          "ok": true,
+          "isBipartiteFiber": false,
+          "uniqueFiberPathsSolved": 17,
+          "borelProfile": {
+            "numSegments": 17,
+            "revisitsPerCoset": 1,
+            "maxSeg": 240,
+            "avgSeg": 240,
+            "is1Pass": true
+          },
+          "elapsedMs": 12
+        }
+      ],
+      "borelLiftSummary": {
+        "tested": 5,
+        "succeeded": 5,
+        "all1Pass": true
+      },
+      "sparseNonBorelTests": [
+        {
+          "label": "cubic_rank2_(2,3)_0",
+          "rank": 2,
+          "degree": 3,
+          "orders": [
+            2,
+            3
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 80,
+          "borelProfile": {
+            "numSegments": 4080,
+            "revisitsPerCoset": 240,
+            "maxSeg": 1,
+            "avgSeg": 1,
+            "is1Pass": false
+          }
+        },
+        {
+          "label": "cubic_rank2_(2,3)_1",
+          "rank": 2,
+          "degree": 3,
+          "orders": [
+            2,
+            3
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 66,
+          "borelProfile": {
+            "numSegments": 4080,
+            "revisitsPerCoset": 240,
+            "maxSeg": 1,
+            "avgSeg": 1,
+            "is1Pass": false
+          }
+        },
+        {
+          "label": "cubic_rank2_(2,5)_2",
+          "rank": 2,
+          "degree": 3,
+          "orders": [
+            5,
+            2
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 75,
+          "borelProfile": {
+            "numSegments": 4080,
+            "revisitsPerCoset": 240,
+            "maxSeg": 1,
+            "avgSeg": 1,
+            "is1Pass": false
+          }
+        },
+        {
+          "label": "cubic_rank2_(2,5)_3",
+          "rank": 2,
+          "degree": 3,
+          "orders": [
+            2,
+            5
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 42,
+          "borelProfile": {
+            "numSegments": 4080,
+            "revisitsPerCoset": 240,
+            "maxSeg": 1,
+            "avgSeg": 1,
+            "is1Pass": false
+          }
+        },
+        {
+          "label": "cubic_3inv_(2,2,2)_4",
+          "rank": 3,
+          "degree": 3,
+          "orders": [
+            2,
+            2,
+            2
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 13,
+          "borelProfile": {
+            "numSegments": 4080,
+            "revisitsPerCoset": 240,
+            "maxSeg": 1,
+            "avgSeg": 1,
+            "is1Pass": false
+          }
+        },
+        {
+          "label": "cubic_3inv_(2,2,2)_5",
+          "rank": 3,
+          "degree": 3,
+          "orders": [
+            2,
+            2,
+            2
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 14,
+          "borelProfile": {
+            "numSegments": 2009,
+            "revisitsPerCoset": 118.18,
+            "maxSeg": 4,
+            "avgSeg": 2.03,
+            "is1Pass": false
+          }
+        },
+        {
+          "label": "quartic_rank2_(3,5)_6",
+          "rank": 2,
+          "degree": 4,
+          "orders": [
+            3,
+            5
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 22,
+          "borelProfile": {
+            "numSegments": 4080,
+            "revisitsPerCoset": 240,
+            "maxSeg": 1,
+            "avgSeg": 1,
+            "is1Pass": false
+          }
+        },
+        {
+          "label": "quartic_rank2_(3,5)_7",
+          "rank": 2,
+          "degree": 4,
+          "orders": [
+            5,
+            3
+          ],
+          "ok": true,
+          "attempts": 1,
+          "elapsedMs": 13,
+          "borelProfile": {
+            "numSegments": 4080,
+            "revisitsPerCoset": 240,
+            "maxSeg": 1,
+            "avgSeg": 1,
+            "is1Pass": false
+          }
+        }
+      ],
+      "sparseSummary": {
+        "tested": 8,
+        "succeeded": 8
+      }
+    }
+  ],
+  "totalElapsedMs": 4921
+}

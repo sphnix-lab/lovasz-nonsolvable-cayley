@@ -1,0 +1,4052 @@
+{
+  "schema": "lovasz-a5-zero-voltage-2factor-merge-v2",
+  "generatedAt": "2026-12-09T13:17:37.716Z",
+  "theorem": "For every odd prime power p^k (p >= 3 prime, k >= 1), every connected undirected Cayley graph on A5 x Z_{p^k} has a Hamiltonian cycle.",
+  "certificates": [
+    {
+      "id": "orbit12_p_ge_5",
+      "orbitId": 12,
+      "type": "single_sheet_2factor_merge",
+      "description": "Truncated Dodecahedron: 20 a-triangles (all w=+3) merged by ONE 20-way zero-voltage dodecahedron Ham cycle",
+      "coveredPrimes": "all odd primes p >= 5 (all k >= 1, all beta in p*Z_{p^k})",
+      "excludedOddPrimes": [
+        3
+      ],
+      "cycles": [
+        {
+          "vertices": [
+            0,
+            1,
+            3
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            2,
+            5,
+            10
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            4,
+            8,
+            16
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            6,
+            12,
+            22
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            7,
+            14,
+            26
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            9,
+            13,
+            24
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            11,
+            20,
+            34
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            15,
+            18,
+            31
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            17,
+            29,
+            43
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            19,
+            30,
+            32
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            21,
+            25,
+            39
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            23,
+            28,
+            41
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            27,
+            40,
+            35
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            33,
+            36,
+            48
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            37,
+            47,
+            49
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            38,
+            46,
+            54
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            42,
+            44,
+            53
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            45,
+            52,
+            58
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            50,
+            51,
+            57
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            55,
+            56,
+            59
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "mergeSteps": [
+        {
+          "u": 0,
+          "v": 1,
+          "nextV": 9,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1
+        },
+        {
+          "u": 13,
+          "v": 9,
+          "nextV": 10,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1
+        },
+        {
+          "u": 2,
+          "v": 10,
+          "nextV": 21,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1
+        },
+        {
+          "u": 25,
+          "v": 21,
+          "nextV": 22,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1
+        },
+        {
+          "u": 12,
+          "v": 22,
+          "nextV": 26,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1
+        },
+        {
+          "u": 7,
+          "v": 26,
+          "nextV": 41,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1
+        },
+        {
+          "u": 28,
+          "v": 41,
+          "nextV": 58,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1
+        },
+        {
+          "u": 45,
+          "v": 58,
+          "nextV": 53,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1
+        },
+        {
+          "u": 44,
+          "v": 53,
+          "nextV": 43,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1
+        },
+        {
+          "u": 29,
+          "v": 43,
+          "nextV": 59,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1
+        },
+        {
+          "u": 56,
+          "v": 59,
+          "nextV": 40,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1
+        },
+        {
+          "u": 35,
+          "v": 40,
+          "nextV": 51,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1
+        },
+        {
+          "u": 57,
+          "v": 51,
+          "nextV": 37,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1
+        },
+        {
+          "u": 47,
+          "v": 37,
+          "nextV": 11,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1
+        },
+        {
+          "u": 34,
+          "v": 11,
+          "nextV": 36,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1
+        },
+        {
+          "u": 48,
+          "v": 36,
+          "nextV": 38,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1
+        },
+        {
+          "u": 54,
+          "v": 38,
+          "nextV": 19,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1
+        },
+        {
+          "u": 30,
+          "v": 19,
+          "nextV": 4,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1
+        },
+        {
+          "u": 16,
+          "v": 4,
+          "nextV": 18,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1
+        },
+        {
+          "u": 15,
+          "v": 18,
+          "nextV": 1,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1
+        }
+      ]
+    },
+    {
+      "id": "orbit12_p_eq_3",
+      "orbitId": 12,
+      "type": "mod3_60component_merge",
+      "description": "Truncated Dodecahedron at p=3: 60 lifted a-triangle cycles (T_j, r in Z_3) merged by ONE 60-way zero-voltage merge",
+      "coveredPrimes": "p = 3 (all k >= 1: Z_3, Z_9, Z_27, ..., all beta in 3*Z_{3^k})",
+      "modulusSplit": 3,
+      "cycles": [
+        {
+          "vertices": [
+            0,
+            1,
+            3
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            2,
+            5,
+            10
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            4,
+            8,
+            16
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            6,
+            12,
+            22
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            7,
+            14,
+            26
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            9,
+            13,
+            24
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            11,
+            20,
+            34
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            15,
+            18,
+            31
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            17,
+            29,
+            43
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            19,
+            30,
+            32
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            21,
+            25,
+            39
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            23,
+            28,
+            41
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            27,
+            40,
+            35
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            33,
+            36,
+            48
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            37,
+            47,
+            49
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            38,
+            46,
+            54
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            42,
+            44,
+            53
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            45,
+            52,
+            58
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            50,
+            51,
+            57
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            55,
+            56,
+            59
+          ],
+          "winding": [
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "mergeSteps": [
+        {
+          "u": 1,
+          "v": 0,
+          "nextV": 15,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 0,
+          "H_u": 1,
+          "component3": 22
+        },
+        {
+          "u": 31,
+          "v": 15,
+          "nextV": 23,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 1,
+          "H_u": 0,
+          "component3": 33
+        },
+        {
+          "u": 28,
+          "v": 23,
+          "nextV": 58,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 0,
+          "H_u": 1,
+          "component3": 53
+        },
+        {
+          "u": 52,
+          "v": 58,
+          "nextV": 27,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 1,
+          "H_u": 0,
+          "component3": 36
+        },
+        {
+          "u": 40,
+          "v": 27,
+          "nextV": 56,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 0,
+          "H_u": 1,
+          "component3": 57
+        },
+        {
+          "u": 55,
+          "v": 56,
+          "nextV": 20,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 1,
+          "H_u": 0,
+          "component3": 20
+        },
+        {
+          "u": 11,
+          "v": 20,
+          "nextV": 47,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 0,
+          "H_u": -1,
+          "component3": 43
+        },
+        {
+          "u": 49,
+          "v": 47,
+          "nextV": 39,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": -1,
+          "H_u": 0,
+          "component3": 31
+        },
+        {
+          "u": 21,
+          "v": 39,
+          "nextV": 2,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 0,
+          "H_u": 1,
+          "component3": 4
+        },
+        {
+          "u": 10,
+          "v": 2,
+          "nextV": 13,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 1,
+          "H_u": 0,
+          "component3": 17
+        },
+        {
+          "u": 24,
+          "v": 13,
+          "nextV": 32,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 0,
+          "H_u": 1,
+          "component3": 29
+        },
+        {
+          "u": 30,
+          "v": 32,
+          "nextV": 4,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 1,
+          "H_u": 0,
+          "component3": 6
+        },
+        {
+          "u": 8,
+          "v": 4,
+          "nextV": 42,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 0,
+          "H_u": 1,
+          "component3": 49
+        },
+        {
+          "u": 53,
+          "v": 42,
+          "nextV": 45,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 1,
+          "H_u": 0,
+          "component3": 51
+        },
+        {
+          "u": 52,
+          "v": 45,
+          "nextV": 27,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 0,
+          "H_u": 1,
+          "component3": 37
+        },
+        {
+          "u": 35,
+          "v": 27,
+          "nextV": 51,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 1,
+          "H_u": 0,
+          "component3": 56
+        },
+        {
+          "u": 50,
+          "v": 51,
+          "nextV": 14,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 0,
+          "H_u": -1,
+          "component3": 13
+        },
+        {
+          "u": 26,
+          "v": 14,
+          "nextV": 12,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": -1,
+          "H_u": 0,
+          "component3": 11
+        },
+        {
+          "u": 22,
+          "v": 12,
+          "nextV": 25,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 0,
+          "H_u": 1,
+          "component3": 30
+        },
+        {
+          "u": 21,
+          "v": 25,
+          "nextV": 2,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 1,
+          "H_u": 0,
+          "component3": 3
+        },
+        {
+          "u": 10,
+          "v": 2,
+          "nextV": 13,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 0,
+          "H_u": -1,
+          "component3": 16
+        },
+        {
+          "u": 24,
+          "v": 13,
+          "nextV": 32,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": -1,
+          "H_u": 0,
+          "component3": 28
+        },
+        {
+          "u": 30,
+          "v": 32,
+          "nextV": 4,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 0,
+          "H_u": -1,
+          "component3": 8
+        },
+        {
+          "u": 8,
+          "v": 4,
+          "nextV": 42,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": -1,
+          "H_u": 0,
+          "component3": 48
+        },
+        {
+          "u": 44,
+          "v": 42,
+          "nextV": 43,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 0,
+          "H_u": 1,
+          "component3": 26
+        },
+        {
+          "u": 29,
+          "v": 43,
+          "nextV": 59,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 1,
+          "H_u": 0,
+          "component3": 58
+        },
+        {
+          "u": 55,
+          "v": 59,
+          "nextV": 20,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 0,
+          "H_u": 1,
+          "component3": 18
+        },
+        {
+          "u": 34,
+          "v": 20,
+          "nextV": 36,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 1,
+          "H_u": 2,
+          "component3": 40
+        },
+        {
+          "u": 48,
+          "v": 36,
+          "nextV": 38,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 2,
+          "H_u": 3,
+          "component3": 45
+        },
+        {
+          "u": 46,
+          "v": 38,
+          "nextV": 17,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1,
+          "H_v": 3,
+          "H_u": 4,
+          "component3": 25
+        },
+        {
+          "u": 43,
+          "v": 17,
+          "nextV": 44,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 4,
+          "H_u": 3,
+          "component3": 50
+        },
+        {
+          "u": 42,
+          "v": 44,
+          "nextV": 8,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 3,
+          "H_u": 2,
+          "component3": 7
+        },
+        {
+          "u": 4,
+          "v": 8,
+          "nextV": 30,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 2,
+          "H_u": 1,
+          "component3": 27
+        },
+        {
+          "u": 19,
+          "v": 30,
+          "nextV": 54,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 1,
+          "H_u": 0,
+          "component3": 46
+        },
+        {
+          "u": 38,
+          "v": 54,
+          "nextV": 48,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 0,
+          "H_u": 1,
+          "component3": 41
+        },
+        {
+          "u": 36,
+          "v": 48,
+          "nextV": 34,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 1,
+          "H_u": 0,
+          "component3": 19
+        },
+        {
+          "u": 11,
+          "v": 34,
+          "nextV": 47,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 0,
+          "H_u": 1,
+          "component3": 42
+        },
+        {
+          "u": 37,
+          "v": 47,
+          "nextV": 57,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 1,
+          "H_u": 0,
+          "component3": 55
+        },
+        {
+          "u": 50,
+          "v": 57,
+          "nextV": 14,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 0,
+          "H_u": 1,
+          "component3": 12
+        },
+        {
+          "u": 7,
+          "v": 14,
+          "nextV": 41,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 1,
+          "H_u": 0,
+          "component3": 34
+        },
+        {
+          "u": 23,
+          "v": 41,
+          "nextV": 31,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 0,
+          "H_u": 1,
+          "component3": 23
+        },
+        {
+          "u": 15,
+          "v": 31,
+          "nextV": 1,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 1,
+          "H_u": 2,
+          "component3": 1
+        },
+        {
+          "u": 3,
+          "v": 1,
+          "nextV": 6,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 2,
+          "H_u": 3,
+          "component3": 9
+        },
+        {
+          "u": 12,
+          "v": 6,
+          "nextV": 26,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 3,
+          "H_u": 4,
+          "component3": 14
+        },
+        {
+          "u": 14,
+          "v": 26,
+          "nextV": 50,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 4,
+          "H_u": 3,
+          "component3": 54
+        },
+        {
+          "u": 57,
+          "v": 50,
+          "nextV": 37,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 3,
+          "H_u": 2,
+          "component3": 44
+        },
+        {
+          "u": 49,
+          "v": 37,
+          "nextV": 39,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 2,
+          "H_u": 1,
+          "component3": 32
+        },
+        {
+          "u": 25,
+          "v": 39,
+          "nextV": 22,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 1,
+          "H_u": 0,
+          "component3": 10
+        },
+        {
+          "u": 6,
+          "v": 22,
+          "nextV": 3,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 0,
+          "H_u": 1,
+          "component3": 2
+        },
+        {
+          "u": 1,
+          "v": 3,
+          "nextV": 15,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 1,
+          "H_u": 0,
+          "component3": 21
+        },
+        {
+          "u": 31,
+          "v": 15,
+          "nextV": 23,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 0,
+          "H_u": -1,
+          "component3": 35
+        },
+        {
+          "u": 28,
+          "v": 23,
+          "nextV": 58,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": -1,
+          "H_u": 0,
+          "component3": 52
+        },
+        {
+          "u": 52,
+          "v": 58,
+          "nextV": 27,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 0,
+          "H_u": -1,
+          "component3": 38
+        },
+        {
+          "u": 40,
+          "v": 27,
+          "nextV": 56,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": -1,
+          "H_u": 0,
+          "component3": 59
+        },
+        {
+          "u": 59,
+          "v": 56,
+          "nextV": 29,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 0,
+          "H_u": 1,
+          "component3": 24
+        },
+        {
+          "u": 17,
+          "v": 29,
+          "nextV": 46,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 1,
+          "H_u": 0,
+          "component3": 47
+        },
+        {
+          "u": 38,
+          "v": 46,
+          "nextV": 48,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 0,
+          "H_u": -1,
+          "component3": 39
+        },
+        {
+          "u": 33,
+          "v": 48,
+          "nextV": 5,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": -1,
+          "H_u": 0,
+          "component3": 5
+        },
+        {
+          "u": 10,
+          "v": 5,
+          "nextV": 13,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 0,
+          "H_u": 1,
+          "component3": 15
+        },
+        {
+          "u": 9,
+          "v": 13,
+          "nextV": 0,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1,
+          "H_v": 1,
+          "H_u": 0,
+          "component3": 0
+        }
+      ]
+    },
+    {
+      "id": "orbit11_p29_and_p_ne_5",
+      "orbitId": 11,
+      "type": "single_sheet_2factor_merge",
+      "description": "Truncated Icosahedron: 12 a-pentagons (all w=+5) merged by ONE 16-way zero-voltage alternating cycle (m_j in {1, 2})",
+      "coveredPrimes": "all odd primes p != 5 (covers obstructed p = 29; all k >= 1, all beta in p*Z_{p^k})",
+      "excludedOddPrimes": [
+        5
+      ],
+      "mPerCycle": [
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      "cycles": [
+        {
+          "vertices": [
+            0,
+            6,
+            25,
+            2,
+            13
+          ],
+          "winding": [
+            5
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            1,
+            9,
+            32,
+            4,
+            18
+          ],
+          "winding": [
+            5
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            3,
+            15,
+            23,
+            7,
+            12
+          ],
+          "winding": [
+            5
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            5,
+            21,
+            49,
+            11,
+            36
+          ],
+          "winding": [
+            5
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            8,
+            30,
+            54,
+            17,
+            44
+          ],
+          "winding": [
+            5
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            10,
+            33,
+            38,
+            19,
+            24
+          ],
+          "winding": [
+            5
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            14,
+            41,
+            58,
+            27,
+            51
+          ],
+          "winding": [
+            5
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            16,
+            42,
+            45,
+            28,
+            31
+          ],
+          "winding": [
+            5
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            20,
+            47,
+            57,
+            35,
+            56
+          ],
+          "winding": [
+            5
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            22,
+            26,
+            50,
+            37,
+            39
+          ],
+          "winding": [
+            5
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            29,
+            46,
+            48,
+            34,
+            55
+          ],
+          "winding": [
+            5
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            40,
+            52,
+            53,
+            43,
+            59
+          ],
+          "winding": [
+            5
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "mergeSteps": [
+        {
+          "u": 1,
+          "v": 9,
+          "nextV": 15,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1
+        },
+        {
+          "u": 23,
+          "v": 15,
+          "nextV": 31,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1
+        },
+        {
+          "u": 28,
+          "v": 31,
+          "nextV": 58,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1
+        },
+        {
+          "u": 27,
+          "v": 58,
+          "nextV": 52,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1
+        },
+        {
+          "u": 53,
+          "v": 52,
+          "nextV": 45,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1
+        },
+        {
+          "u": 42,
+          "v": 45,
+          "nextV": 8,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1
+        },
+        {
+          "u": 44,
+          "v": 8,
+          "nextV": 43,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1
+        },
+        {
+          "u": 59,
+          "v": 43,
+          "nextV": 29,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 1
+        },
+        {
+          "u": 55,
+          "v": 29,
+          "nextV": 20,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1
+        },
+        {
+          "u": 47,
+          "v": 20,
+          "nextV": 11,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1
+        },
+        {
+          "u": 49,
+          "v": 11,
+          "nextV": 39,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1
+        },
+        {
+          "u": 22,
+          "v": 39,
+          "nextV": 25,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1
+        },
+        {
+          "u": 2,
+          "v": 25,
+          "nextV": 21,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1
+        },
+        {
+          "u": 5,
+          "v": 21,
+          "nextV": 33,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1
+        },
+        {
+          "u": 10,
+          "v": 33,
+          "nextV": 13,
+          "wtE_alpha": [
+            1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1
+        },
+        {
+          "u": 0,
+          "v": 13,
+          "nextV": 9,
+          "wtE_alpha": [
+            -1
+          ],
+          "wtF_alpha": [
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": -1
+        }
+      ]
+    },
+    {
+      "id": "orbit10_all_odd_primes",
+      "orbitId": 10,
+      "type": "single_sheet_2factor_merge",
+      "description": "Genus-4 (2,5,5): 6 mixed 10-cycles (all w = +-2) merged by ONE 6-way zero-voltage merge (m_j = 1)",
+      "coveredPrimes": "ALL odd primes p >= 3 (covers obstructed p = 19; all k >= 1, all beta in p*Z_{p^k})",
+      "excludedOddPrimes": [],
+      "cycles": [
+        {
+          "vertices": [
+            0,
+            9,
+            4,
+            30,
+            44,
+            54,
+            19,
+            10,
+            13,
+            25
+          ],
+          "winding": [
+            2
+          ],
+          "invSigns": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            1,
+            15,
+            7,
+            41,
+            51,
+            58,
+            28,
+            16,
+            18,
+            32
+          ],
+          "winding": [
+            2
+          ],
+          "invSigns": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            2,
+            6,
+            3,
+            23,
+            12,
+            26,
+            39,
+            49,
+            36,
+            21
+          ],
+          "winding": [
+            -2
+          ],
+          "invSigns": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "vertices": [
+            5,
+            11,
+            47,
+            35,
+            20,
+            55,
+            48,
+            38,
+            24,
+            33
+          ],
+          "winding": [
+            -2
+          ],
+          "invSigns": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "vertices": [
+            8,
+            17,
+            46,
+            34,
+            29,
+            59,
+            53,
+            45,
+            31,
+            42
+          ],
+          "winding": [
+            -2
+          ],
+          "invSigns": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            -1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "vertices": [
+            14,
+            27,
+            52,
+            43,
+            40,
+            56,
+            57,
+            37,
+            22,
+            50
+          ],
+          "winding": [
+            -2
+          ],
+          "invSigns": [
+            0,
+            1,
+            0,
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "mergeSteps": [
+        {
+          "u": 9,
+          "v": 0,
+          "nextV": 18,
+          "wtE_alpha": [
+            0
+          ],
+          "wtF_alpha": [
+            1
+          ],
+          "wtE_beta": -1,
+          "wtF_beta": 0
+        },
+        {
+          "u": 16,
+          "v": 18,
+          "nextV": 45,
+          "wtE_alpha": [
+            0
+          ],
+          "wtF_alpha": [
+            -1
+          ],
+          "wtE_beta": -1,
+          "wtF_beta": 0
+        },
+        {
+          "u": 53,
+          "v": 45,
+          "nextV": 40,
+          "wtE_alpha": [
+            0
+          ],
+          "wtF_alpha": [
+            1
+          ],
+          "wtE_beta": -1,
+          "wtF_beta": 0
+        },
+        {
+          "u": 56,
+          "v": 40,
+          "nextV": 47,
+          "wtE_alpha": [
+            0
+          ],
+          "wtF_alpha": [
+            -1
+          ],
+          "wtE_beta": 1,
+          "wtF_beta": 0
+        },
+        {
+          "u": 11,
+          "v": 47,
+          "nextV": 21,
+          "wtE_alpha": [
+            0
+          ],
+          "wtF_alpha": [
+            1
+          ],
+          "wtE_beta": 1,
+          "wtF_beta": 0
+        },
+        {
+          "u": 2,
+          "v": 21,
+          "nextV": 0,
+          "wtE_alpha": [
+            0
+          ],
+          "wtF_alpha": [
+            -1
+          ],
+          "wtE_beta": 1,
+          "wtF_beta": 0
+        }
+      ]
+    },
+    {
+      "id": "orbit17_12_pentagons",
+      "orbitId": 17,
+      "type": "single_sheet_2factor_merge",
+      "description": "Planar (3,5,2): 12 a-pentagons (all w=(5,0), 4w1+w2=20 != 0 mod 29) merged by ONE 12-way zero-voltage merge (m_j=1)",
+      "coveredPrimes": "obstructed p = 29 kernel direction alpha ~ (4, 1) mod 29 (all k >= 1)",
+      "kernelDirMod29": [
+        4,
+        1
+      ],
+      "evalAtKernelMod29": 20,
+      "cycles": [
+        {
+          "vertices": [
+            0,
+            2,
+            6,
+            13,
+            25
+          ],
+          "winding": [
+            5,
+            0
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            1,
+            4,
+            9,
+            18,
+            32
+          ],
+          "winding": [
+            5,
+            0
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            3,
+            7,
+            15,
+            12,
+            23
+          ],
+          "winding": [
+            5,
+            0
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            5,
+            11,
+            21,
+            36,
+            49
+          ],
+          "winding": [
+            5,
+            0
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            8,
+            17,
+            30,
+            44,
+            54
+          ],
+          "winding": [
+            5,
+            0
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            10,
+            19,
+            33,
+            24,
+            38
+          ],
+          "winding": [
+            5,
+            0
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            14,
+            27,
+            41,
+            51,
+            58
+          ],
+          "winding": [
+            5,
+            0
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            16,
+            28,
+            42,
+            31,
+            45
+          ],
+          "winding": [
+            5,
+            0
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            20,
+            35,
+            47,
+            56,
+            57
+          ],
+          "winding": [
+            5,
+            0
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            22,
+            37,
+            26,
+            39,
+            50
+          ],
+          "winding": [
+            5,
+            0
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            29,
+            34,
+            46,
+            55,
+            48
+          ],
+          "winding": [
+            5,
+            0
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            40,
+            43,
+            52,
+            59,
+            53
+          ],
+          "winding": [
+            5,
+            0
+          ],
+          "invSigns": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "mergeSteps": [
+        {
+          "u": 2,
+          "v": 0,
+          "nextV": 54,
+          "wtE_alpha": [
+            -1,
+            0
+          ],
+          "wtF_alpha": [
+            0,
+            -1
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 44,
+          "v": 54,
+          "nextV": 23,
+          "wtE_alpha": [
+            1,
+            0
+          ],
+          "wtF_alpha": [
+            0,
+            -1
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 12,
+          "v": 23,
+          "nextV": 47,
+          "wtE_alpha": [
+            1,
+            0
+          ],
+          "wtF_alpha": [
+            0,
+            1
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 56,
+          "v": 47,
+          "nextV": 38,
+          "wtE_alpha": [
+            -1,
+            0
+          ],
+          "wtF_alpha": [
+            0,
+            -1
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 24,
+          "v": 38,
+          "nextV": 31,
+          "wtE_alpha": [
+            1,
+            0
+          ],
+          "wtF_alpha": [
+            0,
+            1
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 45,
+          "v": 31,
+          "nextV": 55,
+          "wtE_alpha": [
+            -1,
+            0
+          ],
+          "wtF_alpha": [
+            0,
+            1
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 48,
+          "v": 55,
+          "nextV": 39,
+          "wtE_alpha": [
+            -1,
+            0
+          ],
+          "wtF_alpha": [
+            0,
+            -1
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 26,
+          "v": 39,
+          "nextV": 52,
+          "wtE_alpha": [
+            1,
+            0
+          ],
+          "wtF_alpha": [
+            0,
+            -1
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 43,
+          "v": 52,
+          "nextV": 32,
+          "wtE_alpha": [
+            1,
+            0
+          ],
+          "wtF_alpha": [
+            0,
+            1
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 1,
+          "v": 32,
+          "nextV": 21,
+          "wtE_alpha": [
+            -1,
+            0
+          ],
+          "wtF_alpha": [
+            0,
+            -1
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 11,
+          "v": 21,
+          "nextV": 27,
+          "wtE_alpha": [
+            1,
+            0
+          ],
+          "wtF_alpha": [
+            0,
+            1
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 41,
+          "v": 27,
+          "nextV": 0,
+          "wtE_alpha": [
+            -1,
+            0
+          ],
+          "wtF_alpha": [
+            0,
+            1
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        }
+      ]
+    },
+    {
+      "id": "orbit17_20_triangles",
+      "orbitId": 17,
+      "type": "single_sheet_2factor_merge",
+      "description": "Planar (3,5,2): 20 b-triangles (all w=(0,3), 4w1+w2=3 != 0 mod 29) merged by ONE 20-way zero-voltage merge (m_j=1)",
+      "coveredPrimes": "obstructed p = 29 kernel direction alpha ~ (4, 1) mod 29 (all k >= 1)",
+      "kernelDirMod29": [
+        4,
+        1
+      ],
+      "evalAtKernelMod29": 3,
+      "cycles": [
+        {
+          "vertices": [
+            0,
+            8,
+            41
+          ],
+          "winding": [
+            0,
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            1,
+            14,
+            21
+          ],
+          "winding": [
+            0,
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            2,
+            20,
+            54
+          ],
+          "winding": [
+            0,
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            3,
+            5,
+            30
+          ],
+          "winding": [
+            0,
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            4,
+            29,
+            58
+          ],
+          "winding": [
+            0,
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            6,
+            28,
+            57
+          ],
+          "winding": [
+            0,
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            7,
+            40,
+            49
+          ],
+          "winding": [
+            0,
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            9,
+            39,
+            48
+          ],
+          "winding": [
+            0,
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            10,
+            12,
+            47
+          ],
+          "winding": [
+            0,
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            11,
+            27,
+            17
+          ],
+          "winding": [
+            0,
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            13,
+            46,
+            16
+          ],
+          "winding": [
+            0,
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            15,
+            19,
+            53
+          ],
+          "winding": [
+            0,
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            18,
+            52,
+            26
+          ],
+          "winding": [
+            0,
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            22,
+            24,
+            31
+          ],
+          "winding": [
+            0,
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            23,
+            44,
+            35
+          ],
+          "winding": [
+            0,
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            25,
+            51,
+            34
+          ],
+          "winding": [
+            0,
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            32,
+            36,
+            43
+          ],
+          "winding": [
+            0,
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            33,
+            37,
+            59
+          ],
+          "winding": [
+            0,
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            38,
+            56,
+            42
+          ],
+          "winding": [
+            0,
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vertices": [
+            45,
+            55,
+            50
+          ],
+          "winding": [
+            0,
+            3
+          ],
+          "invSigns": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "mergeSteps": [
+        {
+          "u": 8,
+          "v": 0,
+          "nextV": 54,
+          "wtE_alpha": [
+            0,
+            -1
+          ],
+          "wtF_alpha": [
+            -1,
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 2,
+          "v": 54,
+          "nextV": 6,
+          "wtE_alpha": [
+            0,
+            -1
+          ],
+          "wtF_alpha": [
+            1,
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 57,
+          "v": 6,
+          "nextV": 56,
+          "wtE_alpha": [
+            0,
+            1
+          ],
+          "wtF_alpha": [
+            -1,
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 42,
+          "v": 56,
+          "nextV": 31,
+          "wtE_alpha": [
+            0,
+            -1
+          ],
+          "wtF_alpha": [
+            1,
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 24,
+          "v": 31,
+          "nextV": 33,
+          "wtE_alpha": [
+            0,
+            1
+          ],
+          "wtF_alpha": [
+            -1,
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 59,
+          "v": 33,
+          "nextV": 52,
+          "wtE_alpha": [
+            0,
+            1
+          ],
+          "wtF_alpha": [
+            -1,
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 18,
+          "v": 52,
+          "nextV": 32,
+          "wtE_alpha": [
+            0,
+            1
+          ],
+          "wtF_alpha": [
+            1,
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 36,
+          "v": 32,
+          "nextV": 49,
+          "wtE_alpha": [
+            0,
+            -1
+          ],
+          "wtF_alpha": [
+            1,
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 40,
+          "v": 49,
+          "nextV": 53,
+          "wtE_alpha": [
+            0,
+            1
+          ],
+          "wtF_alpha": [
+            -1,
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 15,
+          "v": 53,
+          "nextV": 12,
+          "wtE_alpha": [
+            0,
+            -1
+          ],
+          "wtF_alpha": [
+            1,
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 47,
+          "v": 12,
+          "nextV": 35,
+          "wtE_alpha": [
+            0,
+            -1
+          ],
+          "wtF_alpha": [
+            -1,
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 23,
+          "v": 35,
+          "nextV": 3,
+          "wtE_alpha": [
+            0,
+            -1
+          ],
+          "wtF_alpha": [
+            1,
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 30,
+          "v": 3,
+          "nextV": 17,
+          "wtE_alpha": [
+            0,
+            1
+          ],
+          "wtF_alpha": [
+            -1,
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 27,
+          "v": 17,
+          "nextV": 14,
+          "wtE_alpha": [
+            0,
+            1
+          ],
+          "wtF_alpha": [
+            -1,
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 1,
+          "v": 14,
+          "nextV": 4,
+          "wtE_alpha": [
+            0,
+            1
+          ],
+          "wtF_alpha": [
+            1,
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 29,
+          "v": 4,
+          "nextV": 48,
+          "wtE_alpha": [
+            0,
+            -1
+          ],
+          "wtF_alpha": [
+            -1,
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 39,
+          "v": 48,
+          "nextV": 50,
+          "wtE_alpha": [
+            0,
+            1
+          ],
+          "wtF_alpha": [
+            1,
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 45,
+          "v": 50,
+          "nextV": 16,
+          "wtE_alpha": [
+            0,
+            -1
+          ],
+          "wtF_alpha": [
+            1,
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 46,
+          "v": 16,
+          "nextV": 34,
+          "wtE_alpha": [
+            0,
+            1
+          ],
+          "wtF_alpha": [
+            -1,
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        },
+        {
+          "u": 25,
+          "v": 34,
+          "nextV": 0,
+          "wtE_alpha": [
+            0,
+            -1
+          ],
+          "wtF_alpha": [
+            1,
+            0
+          ],
+          "wtE_beta": 0,
+          "wtF_beta": 0
+        }
+      ]
+    }
+  ],
+  "symbolicChecks": {
+    "orbit12_p_ge_5": {
+      "ok": true,
+      "numCycles": 20,
+      "mergeArity": 20,
+      "minM": 1,
+      "maxM": 1,
+      "exactZeroAlpha": [
+        0
+      ],
+      "exactZeroBeta": 0
+    },
+    "orbit12_p_eq_3": {
+      "ok": true,
+      "numCycles": 60,
+      "mergeArity": 60,
+      "minM": 1,
+      "maxM": 1,
+      "exactZeroAlpha": [
+        0
+      ],
+      "exactZeroBeta": 0
+    },
+    "orbit11_p29_and_p_ne_5": {
+      "ok": true,
+      "numCycles": 12,
+      "mergeArity": 16,
+      "minM": 1,
+      "maxM": 2,
+      "exactZeroAlpha": [
+        0
+      ],
+      "exactZeroBeta": 0
+    },
+    "orbit10_all_odd_primes": {
+      "ok": true,
+      "numCycles": 6,
+      "mergeArity": 6,
+      "minM": 1,
+      "maxM": 1,
+      "exactZeroAlpha": [
+        0
+      ],
+      "exactZeroBeta": 0
+    },
+    "orbit17_12_pentagons": {
+      "ok": true,
+      "numCycles": 12,
+      "mergeArity": 12,
+      "minM": 1,
+      "maxM": 1,
+      "exactZeroAlpha": [
+        0,
+        0
+      ],
+      "exactZeroBeta": 0
+    },
+    "orbit17_20_triangles": {
+      "ok": true,
+      "numCycles": 20,
+      "mergeArity": 20,
+      "minM": 1,
+      "maxM": 1,
+      "exactZeroAlpha": [
+        0,
+        0
+      ],
+      "exactZeroBeta": 0
+    }
+  },
+  "concreteVerifications": [
+    {
+      "label": "Orbit #12 on A5 x Z_3 (a=1, b=0)",
+      "certId": "orbit12_p_eq_3",
+      "ok": true,
+      "mZ": 3,
+      "order": 180,
+      "alpha": [
+        1
+      ],
+      "beta": 0,
+      "initialLiftedCycles": 60,
+      "mergeArity": 60,
+      "elapsedMs": 5
+    },
+    {
+      "label": "Orbit #12 on A5 x Z_3 (a=2, b=0)",
+      "certId": "orbit12_p_eq_3",
+      "ok": true,
+      "mZ": 3,
+      "order": 180,
+      "alpha": [
+        2
+      ],
+      "beta": 0,
+      "initialLiftedCycles": 60,
+      "mergeArity": 60,
+      "elapsedMs": 1
+    },
+    {
+      "label": "Orbit #12 on A5 x Z_9 (a=1, NON-ZERO b=3)",
+      "certId": "orbit12_p_eq_3",
+      "ok": true,
+      "mZ": 9,
+      "order": 540,
+      "alpha": [
+        1
+      ],
+      "beta": 3,
+      "initialLiftedCycles": 60,
+      "mergeArity": 60,
+      "elapsedMs": 4
+    },
+    {
+      "label": "Orbit #12 on A5 x Z_9 (a=2, NON-ZERO b=6)",
+      "certId": "orbit12_p_eq_3",
+      "ok": true,
+      "mZ": 9,
+      "order": 540,
+      "alpha": [
+        2
+      ],
+      "beta": 6,
+      "initialLiftedCycles": 60,
+      "mergeArity": 60,
+      "elapsedMs": 1
+    },
+    {
+      "label": "Orbit #12 on A5 x Z_27 (a=5, NON-ZERO b=6)",
+      "certId": "orbit12_p_eq_3",
+      "ok": true,
+      "mZ": 27,
+      "order": 1620,
+      "alpha": [
+        5
+      ],
+      "beta": 6,
+      "initialLiftedCycles": 60,
+      "mergeArity": 60,
+      "elapsedMs": 3
+    },
+    {
+      "label": "Orbit #12 on A5 x Z_5 (a=1, b=0)",
+      "certId": "orbit12_p_ge_5",
+      "ok": true,
+      "mZ": 5,
+      "order": 300,
+      "alpha": [
+        1
+      ],
+      "beta": 0,
+      "initialLiftedCycles": 20,
+      "mergeArity": 20,
+      "elapsedMs": 0
+    },
+    {
+      "label": "Orbit #12 on A5 x Z_7 (a=1, b=0)",
+      "certId": "orbit12_p_ge_5",
+      "ok": true,
+      "mZ": 7,
+      "order": 420,
+      "alpha": [
+        1
+      ],
+      "beta": 0,
+      "initialLiftedCycles": 20,
+      "mergeArity": 20,
+      "elapsedMs": 1
+    },
+    {
+      "label": "Orbit #12 on A5 x Z_11 (a=1, b=0)",
+      "certId": "orbit12_p_ge_5",
+      "ok": true,
+      "mZ": 11,
+      "order": 660,
+      "alpha": [
+        1
+      ],
+      "beta": 0,
+      "initialLiftedCycles": 20,
+      "mergeArity": 20,
+      "elapsedMs": 2
+    },
+    {
+      "label": "Orbit #12 on A5 x Z_25 (a=1, NON-ZERO b=5)",
+      "certId": "orbit12_p_ge_5",
+      "ok": true,
+      "mZ": 25,
+      "order": 1500,
+      "alpha": [
+        1
+      ],
+      "beta": 5,
+      "initialLiftedCycles": 20,
+      "mergeArity": 20,
+      "elapsedMs": 2
+    },
+    {
+      "label": "Orbit #12 on A5 x Z_25 (a=3, NON-ZERO b=10)",
+      "certId": "orbit12_p_ge_5",
+      "ok": true,
+      "mZ": 25,
+      "order": 1500,
+      "alpha": [
+        3
+      ],
+      "beta": 10,
+      "initialLiftedCycles": 20,
+      "mergeArity": 20,
+      "elapsedMs": 12
+    },
+    {
+      "label": "Orbit #11 on A5 x Z_29 (a=1, b=0)",
+      "certId": "orbit11_p29_and_p_ne_5",
+      "ok": true,
+      "mZ": 29,
+      "order": 1740,
+      "alpha": [
+        1
+      ],
+      "beta": 0,
+      "initialLiftedCycles": 12,
+      "mergeArity": 16,
+      "elapsedMs": 94
+    },
+    {
+      "label": "Orbit #11 on A5 x Z_29 (a=7, b=0)",
+      "certId": "orbit11_p29_and_p_ne_5",
+      "ok": true,
+      "mZ": 29,
+      "order": 1740,
+      "alpha": [
+        7
+      ],
+      "beta": 0,
+      "initialLiftedCycles": 12,
+      "mergeArity": 16,
+      "elapsedMs": 127
+    },
+    {
+      "label": "Orbit #11 on A5 x Z_841 (a=1, NON-ZERO b=29)",
+      "certId": "orbit11_p29_and_p_ne_5",
+      "ok": true,
+      "mZ": 841,
+      "order": 50460,
+      "alpha": [
+        1
+      ],
+      "beta": 29,
+      "initialLiftedCycles": 12,
+      "mergeArity": 16,
+      "elapsedMs": 209
+    },
+    {
+      "label": "Orbit #11 on A5 x Z_841 (a=7, NON-ZERO b=58)",
+      "certId": "orbit11_p29_and_p_ne_5",
+      "ok": true,
+      "mZ": 841,
+      "order": 50460,
+      "alpha": [
+        7
+      ],
+      "beta": 58,
+      "initialLiftedCycles": 12,
+      "mergeArity": 16,
+      "elapsedMs": 233
+    },
+    {
+      "label": "Orbit #10 on A5 x Z_19 (a=1, b=0)",
+      "certId": "orbit10_all_odd_primes",
+      "ok": true,
+      "mZ": 19,
+      "order": 1140,
+      "alpha": [
+        1
+      ],
+      "beta": 0,
+      "initialLiftedCycles": 6,
+      "mergeArity": 6,
+      "elapsedMs": 1
+    },
+    {
+      "label": "Orbit #10 on A5 x Z_19 (a=5, b=0)",
+      "certId": "orbit10_all_odd_primes",
+      "ok": true,
+      "mZ": 19,
+      "order": 1140,
+      "alpha": [
+        5
+      ],
+      "beta": 0,
+      "initialLiftedCycles": 6,
+      "mergeArity": 6,
+      "elapsedMs": 1
+    },
+    {
+      "label": "Orbit #10 on A5 x Z_361 (a=1, NON-ZERO b=19)",
+      "certId": "orbit10_all_odd_primes",
+      "ok": true,
+      "mZ": 361,
+      "order": 21660,
+      "alpha": [
+        1
+      ],
+      "beta": 19,
+      "initialLiftedCycles": 6,
+      "mergeArity": 6,
+      "elapsedMs": 132
+    },
+    {
+      "label": "Orbit #10 on A5 x Z_361 (a=4, NON-ZERO b=38)",
+      "certId": "orbit10_all_odd_primes",
+      "ok": true,
+      "mZ": 361,
+      "order": 21660,
+      "alpha": [
+        4
+      ],
+      "beta": 38,
+      "initialLiftedCycles": 6,
+      "mergeArity": 6,
+      "elapsedMs": 27
+    },
+    {
+      "label": "Orbit #17 (12-pent) on A5 x Z_29 (alpha=(4,1))",
+      "certId": "orbit17_12_pentagons",
+      "ok": true,
+      "mZ": 29,
+      "order": 1740,
+      "alpha": [
+        4,
+        1
+      ],
+      "beta": 0,
+      "initialLiftedCycles": 12,
+      "mergeArity": 12,
+      "elapsedMs": 2
+    },
+    {
+      "label": "Orbit #17 (12-pent) on A5 x Z_29 (alpha=(12,3))",
+      "certId": "orbit17_12_pentagons",
+      "ok": true,
+      "mZ": 29,
+      "order": 1740,
+      "alpha": [
+        12,
+        3
+      ],
+      "beta": 0,
+      "initialLiftedCycles": 12,
+      "mergeArity": 12,
+      "elapsedMs": 3
+    },
+    {
+      "label": "Orbit #17 (12-pent) on A5 x Z_841 (alpha=(4,1))",
+      "certId": "orbit17_12_pentagons",
+      "ok": true,
+      "mZ": 841,
+      "order": 50460,
+      "alpha": [
+        4,
+        1
+      ],
+      "beta": 0,
+      "initialLiftedCycles": 12,
+      "mergeArity": 12,
+      "elapsedMs": 213
+    },
+    {
+      "label": "Orbit #17 (12-pent) on A5 x Z_841 (alpha=(33,1))",
+      "certId": "orbit17_12_pentagons",
+      "ok": true,
+      "mZ": 841,
+      "order": 50460,
+      "alpha": [
+        33,
+        1
+      ],
+      "beta": 0,
+      "initialLiftedCycles": 12,
+      "mergeArity": 12,
+      "elapsedMs": 65
+    },
+    {
+      "label": "Orbit #17 (20-tri) on A5 x Z_29 (alpha=(4,1))",
+      "certId": "orbit17_20_triangles",
+      "ok": true,
+      "mZ": 29,
+      "order": 1740,
+      "alpha": [
+        4,
+        1
+      ],
+      "beta": 0,
+      "initialLiftedCycles": 20,
+      "mergeArity": 20,
+      "elapsedMs": 1
+    }
+  ]
+}

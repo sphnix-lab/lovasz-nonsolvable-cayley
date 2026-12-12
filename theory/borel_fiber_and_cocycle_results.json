@@ -1,0 +1,151 @@
+{
+  "cocycleResults": [
+    {
+      "q": 5,
+      "pslOrder": 60,
+      "borelOrder": 10,
+      "k": 2,
+      "totalNonBorelW": 50,
+      "testedW": 50,
+      "totalBridgeChecks": 3000,
+      "formulaMismatches": 0,
+      "bridgeSizeMismatches": 0
+    },
+    {
+      "q": 9,
+      "pslOrder": 360,
+      "borelOrder": 36,
+      "k": 4,
+      "totalNonBorelW": 324,
+      "testedW": 324,
+      "totalBridgeChecks": 116640,
+      "formulaMismatches": 0,
+      "bridgeSizeMismatches": 0
+    },
+    {
+      "q": 13,
+      "pslOrder": 1092,
+      "borelOrder": 78,
+      "k": 6,
+      "totalNonBorelW": 1014,
+      "testedW": 1014,
+      "totalBridgeChecks": 1107288,
+      "formulaMismatches": 0,
+      "bridgeSizeMismatches": 0
+    },
+    {
+      "q": 17,
+      "pslOrder": 2448,
+      "borelOrder": 136,
+      "k": 8,
+      "totalNonBorelW": 2312,
+      "testedW": 193,
+      "totalBridgeChecks": 472464,
+      "formulaMismatches": 0,
+      "bridgeSizeMismatches": 0
+    }
+  ],
+  "fiberResults": [
+    {
+      "q": 5,
+      "groupName": "B_5",
+      "order": 10,
+      "abelianizationOrder": 2,
+      "autOrder": 20,
+      "numOrbits": 2,
+      "totalMSGS": "20",
+      "nonBipartiteOrbits": 1,
+      "nonBipartiteHamConnected": 1,
+      "bipartiteOrbits": 1,
+      "bipartiteHamLaceable": 0,
+      "failures": [
+        {
+          "oid": 0,
+          "degree": 2,
+          "rank": 2,
+          "isBip": true,
+          "failedTargets": [
+            7,
+            8
+          ]
+        }
+      ],
+      "elapsedMs": 15
+    },
+    {
+      "q": 7,
+      "groupName": "B_7",
+      "order": 21,
+      "abelianizationOrder": 3,
+      "autOrder": 42,
+      "numOrbits": 2,
+      "totalMSGS": "42",
+      "nonBipartiteOrbits": 2,
+      "nonBipartiteHamConnected": 2,
+      "bipartiteOrbits": 0,
+      "bipartiteHamLaceable": 0,
+      "failures": [],
+      "elapsedMs": 29
+    },
+    {
+      "q": 8,
+      "groupName": "B_8",
+      "order": 56,
+      "abelianizationOrder": 7,
+      "autOrder": 168,
+      "numOrbits": 3,
+      "totalMSGS": "420",
+      "nonBipartiteOrbits": 3,
+      "nonBipartiteHamConnected": 3,
+      "bipartiteOrbits": 0,
+      "bipartiteHamLaceable": 0,
+      "failures": [],
+      "elapsedMs": 67
+    },
+    {
+      "q": 9,
+      "groupName": "B_9",
+      "order": 36,
+      "abelianizationOrder": 4,
+      "autOrder": 144,
+      "numOrbits": 3,
+      "totalMSGS": "144",
+      "nonBipartiteOrbits": 2,
+      "nonBipartiteHamConnected": 2,
+      "bipartiteOrbits": 1,
+      "bipartiteHamLaceable": 1,
+      "failures": [],
+      "elapsedMs": 25
+    },
+    {
+      "q": 11,
+      "groupName": "B_11",
+      "order": 55,
+      "abelianizationOrder": 5,
+      "autOrder": 110,
+      "numOrbits": 5,
+      "totalMSGS": "330",
+      "nonBipartiteOrbits": 5,
+      "nonBipartiteHamConnected": 5,
+      "bipartiteOrbits": 0,
+      "bipartiteHamLaceable": 0,
+      "failures": [],
+      "elapsedMs": 36
+    },
+    {
+      "q": 13,
+      "groupName": "B_13",
+      "order": 78,
+      "abelianizationOrder": 6,
+      "autOrder": 156,
+      "numOrbits": 6,
+      "totalMSGS": "702",
+      "nonBipartiteOrbits": 4,
+      "nonBipartiteHamConnected": 4,
+      "bipartiteOrbits": 2,
+      "bipartiteHamLaceable": 2,
+      "failures": [],
+      "elapsedMs": 305
+    }
+  ]
+}

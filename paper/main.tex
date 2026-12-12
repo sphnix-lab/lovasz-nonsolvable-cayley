@@ -1,0 +1,750 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{centernot}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\setlength{\emergencystretch}{1.5em}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Cay}{\mathrm{Cay}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\Out}{\mathrm{Out}}
+\newcommand{\Inn}{\mathrm{Inn}}
+\newcommand{\Stab}{\mathrm{Stab}}
+\newcommand{\Rad}{\mathrm{Rad}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SNF}{\mathrm{SNF}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\odd}{\mathrm{odd}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+
+\title{\textbf{Two Hamiltonian Lifting Theories for Non-Solvable Cayley Graphs: Borel Coset Parity Cocycles, Multi-Cycle Voltage Splicing, and Formal Verification}}
+
+\author{sphnix-lab\thanks{Email: \texttt{1731523252xdr@gmail.com}.} \and ultraman-xiaoxin\thanks{Email: \texttt{aa2780506746@gmail.com}. Artifact repository and machine-verifiable certificates: \url{https://github.com/sphnix-lab/lovasz-nonsolvable-cayley}.}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Lov\'asz's Conjecture (1969)---in its Cayley-graph formulation---asserts that every connected undirected Cayley graph $\Cay(G, S)$ on a finite group $G$ of order $|G| \ge 3$ admits a Hamiltonian cycle. While the conjecture is settled for abelian groups, finite $p$-groups, and groups of order $kp$ with $k < 48$, it remains wide open for non-solvable groups. We establish two complementary infinite-family Hamiltonian lifting theories for non-solvable groups, backed by an exhaustive computational baseline, exact symbolic certificates, and a standalone Lean~4 formalization:
+
+\begin{enumerate}
+  \item \textbf{Non-Normal Borel Coset Lifting on $\PSL(2, q)$ (Main Theorem~I):} For every prime power $q \ge 7$ and every symmetric generating set $S = S^{-1}$ of $\PSL(2, q)$ whose intersection $S_B := S \cap B_q$ generates a Borel subgroup $B_q$, we prove that $\Cay(\PSL(2, q), S)$ admits an explicit deterministic $1$-pass Borel coset-lifted Hamiltonian cycle under a weakened Torus-Coset Reachability Criterion (Theorem~\ref{thm:weakened-borel}). We prove that $B_q$ admits bipartite connected Cayley graphs if and only if $q \equiv 1 \pmod 4$, derive the exact closed-form \emph{Bridge Parity Cocycle Law} $\varepsilon_w(C_z \to C_{z'}) = \eta(\gamma)\,\eta(r(z, z'))$, and construct a universal $\F_p$-basis boustrophedon ordering whose cocycle product equals $+1$ for every bridge $w \notin B_q$ (Theorem~\ref{thm:cocycle}). Moreover, we \emph{unconditionally eliminate} the fiber hypothesis (i) for \emph{all primes $p \ge 7$} whenever $S \cap U_p \neq \emptyset$ (Theorem~\ref{thm:case1-prime}) via a Two-Column $8$-Shift Lemma, Universal Zipper Return Lemma, and Cauchy--Davenport/Vosper, and (ii) for \emph{all prime powers $q = p^f \ge 7$} whenever $\langle S \cap U_q \rangle = U_q$ (Theorem~\ref{thm:prime-power-unip}). Exhaustive verification across $9$ Borel groups up to order $300$ confirms full Hamiltonian-connectedness/laceability across $62/62$ $\Aut(B_q)$-orbits ($22{,}940$ MSGS, $6{,}909$ paths, $0$ exceptions), alongside targeted verification up to $|\PSL(2, 16)| = 4{,}080$.
+  \item \textbf{Unconditional Direct-Product Lifting for Five Perfect Groups $\times \Z_{p^k}$ (Main Theorem~II):} For all five smallest finite perfect groups $Q \in \{A_5,$ $\SL(2, 5),$ $\PSL(2, 7),$ $\SL(2, 7),$ $A_6\}$ and \emph{every odd prime power $p^k$} ($p \ge 3$ prime, $k \ge 1$, with zero congruence restrictions on $p$), \emph{every} connected undirected Cayley graph on $Q \times \Z_{p^k}$ is Hamiltonian (Theorem~\ref{thm:five-group-prime-power}). Across all $419$ $\Aut(Q)$-orbits ($162{,}167$ MSGS, $66{,}532$ certified Hamiltonian paths), $415/419$ orbits (including all $399$ orbits of $\SL(2,5), \PSL(2,7), \SL(2,7), A_6$) have single-cycle winding-lattice Smith Normal Form odd part equal to $1$. We explain the unique $4$ obstructed orbits on $A_5$ via \emph{Maschke-Planar Stokes Duality} (Theorem~\ref{thm:stokes}) and resolve all $4$ unconditionally for every odd prime power $p^k$ via a new \emph{Zero-Voltage $2$-Factor Merging} mechanism (Lemmas~\ref{lem:zero-voltage-merge}--\ref{lem:mod3-merge}), validated concretely up to $|A_5 \times \Z_{841}| = 50{,}460$.
+  \item \textbf{Exhaustive Baseline \& Lean~4 Formalization:} We exhaustively verify all $25$ finite non-solvable groups of order $< 480$ (including all non-abelian simple groups of order $\le 500$) plus $5$ open-frontier groups of order $144$ ($30$ groups, $10{,}113$ orbits, $1{,}973{,}115$ MSGS, zero counterexamples), and formalize all core reduction, voltage-lifting, $2$-factor splicing, SNF full-rank, and cocycle closure theorems in standalone Lean~4.33.1 (\texttt{lean/LovaszLifting.lean}, $72$ proved theorems, zero external imports, zero \texttt{sorry}).
+\end{enumerate}
+\end{abstract}
+
+\medskip
+\noindent\textbf{2020 Mathematics Subject Classification:} 05C25, 05C45, 20D06.\\
+\noindent\textbf{Keywords:} Cayley graph, Hamiltonian cycle, Lov\'asz conjecture, non-solvable group, voltage graph, Lean~4.
+
+% ============================================================================
+\section{Introduction}
+% ============================================================================
+
+In 1969, Lov\'asz~\cite{Lovasz1970} conjectured that every finite connected vertex-transitive graph admits a Hamiltonian path. Only four non-trivial connected vertex-transitive graphs are known to lack a Hamiltonian cycle (the Petersen graph, the Coxeter graph, and the graphs obtained by replacing each vertex of these two by a triangle), none of which is a Cayley graph. The strengthening to Cayley graphs---the \emph{Cayley Hamiltonian Conjecture}---asserts that every connected \emph{undirected} Cayley graph $\Cay(G, S)$ on a finite group $G$ of order $|G| \ge 3$ admits a Hamiltonian cycle. (By contrast, directed Cayley digraphs admit non-Hamiltonian counterexamples~\cite{HolsztynskiStrube1978}; this paper treats exclusively undirected Cayley graphs. For a comprehensive survey of the conjecture and its vertex-transitive context, see Kutnar and Maru\v{s}i\v{c}~\cite{KutnarMarusic2009}.)
+
+Over the past half-century, general unconditional results have been obtained mainly for abelian, nilpotent, cubic, and small-index solvable/non-solvable families:
+\begin{itemize}
+  \item \textbf{Abelian groups:} Every connected undirected Cayley graph on a finite abelian group ($|G| \ge 3$) is Hamiltonian, and when its degree is at least $3$ it is in fact Hamiltonian-connected (if non-bipartite) or Hamiltonian-laceable (if bipartite), by Chen and Quimpo~\cite{ChenQuimpo1981} (see also Alspach, Locke, and Witte~\cite{AlspachLockeWitte1990} for Hamilton spaces of abelian Cayley graphs).
+  \item \textbf{Finite $p$-groups:} Witte~\cite{Witte1986} proved that every connected Cayley graph on a finite $p$-group ($|G| \ge 3$) is Hamiltonian.
+  \item \textbf{Cubic Cayley graphs:} Glover and Maru\v{s}i\v{c}~\cite{GloverMarusic2007} established Hamiltonicity for broad classes of cubic Cayley graphs via quotient-graph and coset-lifting techniques.
+  \item \textbf{Orders $kp$ with $k < 48$:} Building on work of Kutnar, Maru\v{s}i\v{c}, Morris, Morris, and \v{S}parl~\cite{KMMMS2012}, Witte Morris and Wilk~\cite{WitteMorrisWilk2020} proved that every connected Cayley graph on a finite group of order $kp$ ($p$ prime, $kp > 2$) is Hamiltonian whenever $k < 48$. This covers all integers $< 144$ (together with Witte's theorem for prime powers), as well as orders $120, 168, 180$, leaving order $144 = 48 \cdot 3$ as the smallest open group order, order $240 = 48 \cdot 5$ as the smallest open non-solvable order, and $A_6$ (order $360 = 72 \cdot 5$) as the smallest open non-abelian simple group.
+  \item \textbf{Infinite non-solvable direct products:} Witte Morris~\cite{WitteMorris2016} established the first infinite family of non-solvable groups all of whose connected undirected Cayley graphs are Hamiltonian, proving the conjecture for $A_5 \times \Z_p$ for all primes $p \equiv 1 \pmod{30}$.
+\end{itemize}
+
+The purpose of this paper is to advance both the \emph{non-normal coset-lifting} theory for simple groups $\PSL(2, q)$ and the \emph{direct-product voltage-lifting} theory for $Q \times \Z_{p^k}$, while systematically closing the computational frontier below order $480$ and providing machine-checked formal proofs of every combinatorial and algebraic lifting engine.
+
+\subsection{Summary of Main Theorems}
+
+\begin{theorem}[Main Theorem I --- Non-Normal Borel Coset Lifting on $\PSL(2, q)$]
+\label{thm:main1}
+Let $q = p^f \ge 7$ be a prime power, $B_q = U_q \rtimes C_{(q-1)/d} \le \PSL(2, q)$ a Borel subgroup ($d = \gcd(2, q - 1)$, $k = (q - 1)/d \ge 3$), and $S = S^{-1}$ a symmetric generating set of $\PSL(2, q)$ such that $S_B := S \cap B_q$ generates $B_q$.
+\begin{enumerate}
+  \item \textbf{(Weakened Torus-Coset Criterion \& Bridge Parity Cocycle Law)} If $\Cay(B_q, S_B)$ satisfies the Torus-Coset Reachability Criterion of Theorem~\ref{thm:weakened-borel} (in particular, if $\Cay(B_q, S_B)$ is Hamiltonian-connected, or Hamiltonian-laceable when $q \equiv 1 \pmod 4$ and $\Cay(B_q, S_B)$ is bipartite), then $\Cay(\PSL(2, q), S)$ admits an explicit, deterministic $1$-pass Borel coset-lifted Hamiltonian cycle. When $q \equiv 1 \pmod 4$, the parity closure across all $q + 1$ cosets is governed by the exact Bridge Parity Cocycle Law $\varepsilon_w(C_z \to C_{z'}) = \eta(\gamma)\,\eta(r(z, z'))$ and discharged unconditionally of the bridge $w \notin B_q$ by an $\F_p$-basis boustrophedon ordering (Theorem~\ref{thm:cocycle}).
+  \item \textbf{(Unconditional Prime Case I --- All Primes $p \ge 7$)} If $q = p \ge 7$ is prime and $S \cap U_p \neq \emptyset$ (equivalently, $S \cap B_p$ contains at least one element of order $p$), then the fiber hypothesis holds \emph{unconditionally} and $\Cay(\PSL(2, p), S)$ admits a deterministic $1$-pass Borel coset-lifted Hamiltonian cycle (Theorem~\ref{thm:case1-prime}).
+  \item \textbf{(Unconditional Prime-Power Unipotent-Generating Case --- All $q = p^f \ge 7$)} For \emph{every} prime power $q = p^f \ge 7$, if $\langle S \cap U_q \rangle = U_q$, then the fiber hypothesis holds \emph{unconditionally} and $\Cay(\PSL(2, q), S)$ admits a deterministic $1$-pass Borel coset-lifted Hamiltonian cycle (Theorem~\ref{thm:case1-prime} for $f = 1$ and Theorem~\ref{thm:prime-power-unip} for $f \ge 2$).
+\end{enumerate}
+\end{theorem}
+
+We emphasize the open cases and limitations of Main Theorem~I: when $S \cap U_q = \emptyset$ (Subcases~IIa and~IIb) or when $q = p^f$ ($f \ge 2$) with $S \cap U_q$ a proper non-trivial subset of $U_q$, a uniform all-$q$ algebraic proof of the fiber reachability criterion remains open (though Proposition~\ref{prop:subcase2} unconditionally resolves both boundary odd cosets in Subcase~IIa for $p \equiv 1 \pmod 4$, and exhaustive computation confirms full Hamiltonian-connectedness/laceability across all $62/62$ orbits of $B_7,\allowbreak B_8,\allowbreak B_9,\allowbreak B_{11},\allowbreak B_{13},\allowbreak B_{16},\allowbreak B_{17},\allowbreak B_{19},\allowbreak B_{25}$).
+
+\begin{theorem}[Main Theorem II --- Unconditional Prime-Power Direct Products $Q \times \Z_{p^k}$]
+\label{thm:main2}
+Let
+\[
+  Q \in \bigl\{\, A_5,\;\; \SL(2, 5),\;\; \PSL(2, 7),\;\; \SL(2, 7),\;\; A_6 \,\bigr\}
+\]
+(all five smallest finite perfect groups), and let $p^k$ be \emph{any odd prime power} ($p \ge 3$ prime, $k \ge 1$, with zero congruence restrictions on $p$). Then \emph{every} connected undirected Cayley graph on $Q \times \Z_{p^k}$ has a Hamiltonian cycle.
+\end{theorem}
+
+Main Theorem~II removes the $p \equiv 1 \pmod{30}$ congruence hypothesis of Witte Morris~\cite{WitteMorris2016} on $A_5 \times \Z_p$, extends to arbitrary odd prime powers $p^k$ ($k \ge 1$), and encompasses all five smallest finite perfect groups simultaneously. Moreover, Theorem~\ref{thm:stokes} explains via Maschke's classification of planar Cayley graphs~\cite{Maschke1896} why $A_5$ is the \emph{sole} group among the five with single-cycle winding obstructions ($4/20$ orbits vs.\ $0/399$ orbits on the four non-planar perfect groups), and Lemmas~\ref{lem:zero-voltage-merge}--\ref{lem:mod3-merge} overcome all four obstructions uniformly.
+
+\begin{theorem}[Main Theorem III --- Exhaustive Computational Baseline]
+\label{thm:main3}
+Every connected undirected Cayley graph on every finite non-solvable group of order $|G| < 480$ ($25$ groups in total, including all non-abelian simple groups of order $\le 500$: $A_5$, $\PSL(2, 7)$, and $A_6$) and on each of the five non-abelian non-metacyclic non-nilpotent groups of order $144$ ($A_4 \times A_4$, $S_4 \times S_3$, $\SL(2, 3) \times S_3$, $A\Gamma L(1, 9)$, $\GL(2, 3) \times C_3$) is Hamiltonian.
+\end{theorem}
+
+Following Main Theorem~III, the smallest open non-solvable group order for Lov\'asz's Conjecture is pushed from $240$ to $480$, and the smallest open non-abelian simple group is $\PSL(2, 8)$ of order $504$.
+
+% ============================================================================
+\section{Preliminaries and General Lifting Lemmas}
+% ============================================================================
+
+\begin{definition}[Atomic Inverse Pairs and MSGS]
+Let $G$ be a finite group with identity $1$. For $x \in G \setminus \{1\}$, its \emph{atomic symmetric generator} (inverse pair) is $p(x) := \{x, x^{-1}\}$, which has size $1$ if $x^2 = 1$ (an involution) and size $2$ otherwise. Let $\mathcal{P}(G) := \{p(x) : x \in G \setminus \{1\}\}$. A symmetric subset $S = S^{-1} \subseteq G \setminus \{1\}$ is a \emph{minimal symmetric generating set} (MSGS) if $\langle S \rangle = G$ and $\langle S \setminus p(x) \rangle \neq G$ for every $x \in S$. The undirected Cayley graph $\Cay(G, S)$ has vertex set $G$ and edge set $\{\{g, gs\} : g \in G,\, s \in S\}$.
+\end{definition}
+
+\begin{lemma}[MSGS and $\Aut(G)$-Orbit Reduction]
+\label{lem:msgs-aut}
+Every connected undirected Cayley graph on $G$ is Hamiltonian if and only if $\Cay(G, S)$ is Hamiltonian for one representative $S$ from each $\Aut(G)$-orbit of minimal symmetric generating sets of $G$.
+\end{lemma}
+\begin{proof}
+Repeatedly deleting redundant atomic pairs $p(x) \subseteq S$ while preserving $\langle S \rangle = G$ produces an MSGS $S_0 \subseteq S$ such that $\Cay(G, S_0)$ is a spanning subgraph of $\Cay(G, S)$. Every $\varphi \in \Aut(G)$ induces a graph isomorphism $\Cay(G, S_0) \xrightarrow{\sim} \Cay(G, \varphi(S_0))$. (Formalized in \texttt{lean/LovaszLifting.lean} as \texttt{theorem1a\_spanning\_subgraph\_mono} and \texttt{theorem1b\_aut\_invariant}.)
+\end{proof}
+
+\begin{lemma}[Maximal Subgroup Hitting-Set Equivalence]
+\label{lem:hitting-set}
+Let $\mathcal{M}(G) = \{M_1, \dots, M_r\}$ be the complete set of maximal subgroups of $G$, and for $p = \{x, x^{-1}\} \in \mathcal{P}(G)$ set $H(p) := \{j \in \{1, \dots, r\} : x \notin M_j\}$. Then $\mathcal{S} = \{p_1, \dots, p_k\} \subseteq \mathcal{P}(G)$ is an MSGS of $G$ if and only if $\bigcup_{i=1}^k H(p_i) = \{1, \dots, r\}$ and $\bigcup_{l \neq i} H(p_l) \subsetneq \{1, \dots, r\}$ for every $i$.
+\end{lemma}
+\begin{proof}
+A subset $T \subseteq G$ generates $G$ iff $T$ is contained in no maximal subgroup $M_j$, i.e., $\bigcup_{p \in T} H(p) = \{1, \dots, r\}$.
+\end{proof}
+
+\begin{lemma}[Orbit-Ordered Lex-Min Prefix Property]
+\label{lem:lex-min}
+Let $A \le \mathrm{Sym}(\mathcal{P}_{\mathrm{act}}(G))$ act on the non-Frattini atomic pairs $\mathcal{P}_{\mathrm{act}}(G) = \{p : H(p) \neq \emptyset\}$, labeled $0, \dots, M-1$ so that each $A$-orbit $O_c$ forms a contiguous interval $[\alpha_c, \beta_c]$. If $S = \{p_1 < \dots < p_k\}$ is lexicographically smallest in its $A$-orbit, then every prefix $T = \{p_1, \dots, p_j\}$ is lexicographically smallest in its own $A$-orbit, $p_1 = \alpha_c$, and both canonicality and $|\Stab_A(T)|$ are determined solely by $\bigsqcup_{x \in T \cap O_c} \{\varphi \in A : \varphi(x) = p_1\}$.
+\end{lemma}
+\begin{proof}
+If $\mathrm{sort}(\varphi(T)) <_{\mathrm{lex}} T$ at minimal index $t \le j$, then since $\varphi(T) \subseteq \varphi(S)$, the $i$-th sorted element of $\varphi(S)$ is at most that of $\varphi(T)$ for all $i \le j$, yielding $\mathrm{sort}(\varphi(S)) <_{\mathrm{lex}} S$, a contradiction. Contiguity of orbits ensures $\varphi(x) \ge \alpha_c = p_1$ for all $x \in T$, with equality only for $x \in T \cap O_c$.
+\end{proof}
+
+\begin{lemma}[Frattini Quotient MSGS Lifting Bijection]
+\label{lem:frattini}
+Let $\Phi = \Phi(G)$ be the Frattini subgroup of $G$, $\bar{G} = G/\Phi$, and $\tilde{\pi} : \mathcal{P}(G \setminus \Phi) \to \mathcal{P}(\bar{G})$ the induced map on atomic pairs. A subset $\mathcal{S} \subseteq \mathcal{P}(G)$ is an MSGS of $G$ if and only if $\mathcal{S} \cap \mathcal{P}(\Phi) = \emptyset$, $\bar{\mathcal{S}} = \tilde{\pi}(\mathcal{S})$ is an MSGS of $\bar{G}$, and $\tilde{\pi}|_{\mathcal{S}} : \mathcal{S} \to \bar{\mathcal{S}}$ is a bijection. Moreover, lifts of $\rho(\Aut(G))$-orbit representatives $\bar{\mathcal{S}}$ are classified up to $\Aut(G)$ by $\Stab_{\Aut(G)}(\bar{\mathcal{S}})$-orbits.
+\end{lemma}
+\begin{proof}
+Since $\Phi(G)$ consists of non-generators, $\langle T \rangle = G \iff \langle \pi(T) \rangle = \bar{G}$ for every $T \subseteq G$; minimality forbids any pair in $\Phi(G)$ or any collision $\tilde{\pi}(p) = \tilde{\pi}(q)$ for $p \neq q$.
+\end{proof}
+
+\begin{lemma}[Factor-Group Cyclic Voltage Lifting Lemma]
+\label{lem:voltage-lift}
+Let $Q$ be a finite group of order $q \ge 2$, $m \ge 2$, and $S \subseteq (Q \times \Z_m) \setminus \{(1, 0)\}$ symmetric. Suppose $\bar{C} = (q_0, \dots, q_{q-1})$ is a Hamiltonian cycle of $Q$ whose step generators $s_i = q_i^{-1} q_{(i+1)\bmod q}$ admit lifts $(s_i, \alpha_i) \in S$ such that the net cycle voltage $v(\bar{C}) := \sum_{i=0}^{q-1} \alpha_i \pmod m$ satisfies $\gcd(v(\bar{C}), m) = 1$. Then $\Cay(Q \times \Z_m, S)$ admits an explicit Hamiltonian cycle of length $qm$.
+\end{lemma}
+\begin{proof}
+Define prefix sums $\sigma_0 = 0$ and $\sigma_{j+1} = (\sigma_j + \alpha_j) \bmod m$. For $t = r q + j$ ($0 \le r < m$, $0 \le j < q$), set $c(rq + j) := (q_j,\, (r \cdot v(\bar{C}) + \sigma_j) \bmod m)$. Because $\gcd(v(\bar{C}), m) = 1$, $r \mapsto r \cdot v(\bar{C}) \bmod m$ is a bijection on $\Z_m$, so $c$ is a bijection onto $Q \times \Z_m$ with every consecutive step in $S$. (Formalized in \texttt{lean/LovaszLifting.lean} as \texttt{theorem2\_factor\_group\_voltage\_lift}.)
+\end{proof}
+
+\begin{lemma}[$2$-Factor Spanning-Path Splice Lemma]
+\label{lem:2factor-splice}
+Let $G = Q \times \Z_m$ with $q = |Q| \ge 2$ and $m \ge 3$, and let $S = S^{-1} \subseteq G \setminus \{(1, 0)\}$ contain an element $z = (1, \alpha)$ with $\gcd(\alpha, m) = 1$. If $\Cay(Q, \pi_Q(S) \setminus \{1\})$ has a Hamiltonian path $(q_0, \dots, q_{q-1})$, then $\Cay(G, S)$ has a Hamiltonian cycle.
+\end{lemma}
+\begin{proof}
+Relabeling $\Z_m$ via $j \mapsto j \alpha$, each fiber $C(q_i) = \{q_i\} \times \Z_m$ is an $m$-cycle, and each step $q_i \to q_{i+1}$ lifts to some $(s_i, \beta_i) \in S$, yielding a parallel matching $(q_i, j) \leftrightarrow (q_{i+1}, (j + \beta_i) \bmod m)$. Applying the cumulative untwisting bijection $(q_i, j) \mapsto (q_i, (j + \sum_{t < i} \beta_t) \bmod m)$ reduces the spanning subgraph to the prism $C_m \square P_q$. For every $q \ge 2$ and $m \ge 3$, $C_m \square P_q$ has a closed-form Hamiltonian cycle: snake back and forth across columns $1, \dots, m - 1$ row by row from $(0, 1)$ to $(q - 1, m - 1)$ (if $q$ odd) or $(q - 1, 1)$ (if $q$ even), step into column $0$ at $(q - 1, 0)$ (valid in both parities since $(m - 1) + 1 \equiv 0 \pmod m$), and return up the column-$0$ highway $(q - 1, 0) \to (q - 2, 0) \to \dots \to (0, 0) \to (0, 1)$. (Formalized with arbitrary twists $\beta_i$ in \texttt{lean/LovaszLifting.lean} as \texttt{lemma2\_7\_two\_factor\_splice}.)
+\end{proof}
+
+We now present two new multi-cycle lifting lemmas that constitute our algebraic engine for bypassing every single-cycle Stokes--Euler obstruction.
+
+\begin{lemma}[Zero-Voltage Max-$2$-Per-Cycle $2$-Factor Merge Lemma]
+\label{lem:zero-voltage-merge}
+Let $Q$ be a finite group of order $q$, let $p^k$ be an odd prime power ($p \ge 3$, $k \ge 1$), and let $S_0 \subseteq (Q \times \Z_{p^k}) \setminus \{(1, 0)\}$ be a symmetric lift of an MSGS $\bar{S}_0$ of $Q$ consisting of non-involution pairs $(s_i, \pm\alpha_i)$ ($1 \le i \le r$, $\vec{\alpha} \not\equiv \vec{0} \pmod p$) and involution lifts $(t_a, \pm\beta_a)$ ($1 \le a \le t$, $p \mid \beta_a$). Assign formal linear weights $\wt(x \to y) \in \Z[\vec{\alpha}, \vec{\beta}]$ to directed edges of $\Cay(Q, \bar{S}_0)$ ($\pm\alpha_i$ on $s_i^{\pm 1}$; a chosen sign $\pm\beta_a$ on $t_a$, negated on $y \to x$).
+
+Suppose $\Cay(Q, \bar{S}_0)$ admits a spanning $2$-factor $\mathcal{F} = \{D_1, \dots, D_s\}$ ($s \ge 2$, each $|D_j| \ge 3$) together with a single simple alternating cycle
+\[
+  K = (e_0, f_0, e_1, f_1, \dots, e_{R-1}, f_{R-1}), \qquad e_i = (u_i \to v_i) \in E(\mathcal{F}),\quad f_i = (u_i \to v_{(i+1)\bmod R}) \notin E(\mathcal{F}),
+\]
+such that:
+\begin{enumerate}
+  \item \emph{(Component Lifting)} For every $j \in \{1, \dots, s\}$, the non-involution winding vector $w(D_j) \in \Z^r$ satisfies $w(D_j) \cdot \vec{\alpha} \not\equiv 0 \pmod p$.
+  \item \emph{(Exact Zero-Voltage Identity in $\Z[\vec{\alpha}, \vec{\beta}]$)} Fixing an involution-lift sign $\varepsilon_{\mathrm{cyc}}(e) \in \{\pm 1\}$ on each involution edge of $\mathcal{F}$ (determining $\wt(e_i)$ consistently with $D_{c_i}$) and a sign $\varepsilon(f_i) \in \{\pm 1\}$ on each involution bridge $f_i$,
+  \[
+    \sum_{i=0}^{R-1} \bigl(\wt(f_i) - \wt(e_i)\bigr) = 0 \in \Z[\vec{\alpha}, \vec{\beta}].
+  \]
+  \item \emph{(Max-$2$-Per-Cycle Disjointness \& Base Connectivity)} Each cycle $D_j$ contains $m_j \in \{1, 2\}$ deleted edges from $\{e_0, \dots, e_{R-1}\}$, and the base symmetric difference $\Gamma := \mathcal{F} \triangle K$ is a single Hamiltonian cycle of $\Cay(Q, \bar{S}_0)$.
+\end{enumerate}
+Then $\Cay(Q \times \Z_{p^k}, S_0)$ admits an explicit, deterministic Hamiltonian cycle of length $q p^k$ for \emph{all} $k \ge 1$ and \emph{all} involution lifts $\beta_a \in p\Z_{p^k}$.
+\end{lemma}
+
+\begin{proof}
+First, for each cycle $D_j$ of length $L_j$, its net lifted voltage in $\Z_{p^k}$ is $v(D_j) = w(D_j) \cdot \vec{\alpha} + \sum_{a=1}^t b_a(D_j)\beta_a \pmod{p^k}$. Because $p \mid \beta_a$ for every $a$, $v(D_j) \equiv w(D_j) \cdot \vec{\alpha} \not\equiv 0 \pmod p$, so $\gcd(v(D_j), p^k) = 1$ for every $k \ge 1$ and every $\beta_a \in p\Z_{p^k}$. By Lemma~\ref{lem:voltage-lift} applied to $V(D_j) \times \Z_{p^k}$, the lift $\widetilde{D}_j$ is a single simple cycle of length $L_j p^k$, so $\widetilde{\mathcal{F}} = \{\widetilde{D}_1, \dots, \widetilde{D}_s\}$ is a spanning $2$-factor of $\Cay(Q \times \Z_{p^k}, S_0)$.
+
+Second, define lifted heights starting at $z(v_0) := 0 \in \Z_{p^k}$ recursively by $z(u_i) := z(v_i) - \wt(e_i) \pmod{p^k}$ and $z(v_{i+1}) := z(u_i) + \wt(f_i) \pmod{p^k}$. By Condition~(2) (formalized as \texttt{theorem4a\_zero\_voltage\_closure} in Lean~4),
+\[
+  z(v_R) \equiv z(v_0) + \sum_{i=0}^{R-1}\bigl(\wt(f_i) - \wt(e_i)\bigr) \equiv 0 = z(v_0) \pmod{p^k}.
+\]
+Thus each $\widetilde{e}_i = \{(u_i, z(u_i)), (v_i, z(v_i))\}$ lies in $\widetilde{D}_{c_i} \subset \widetilde{\mathcal{F}}$ and each $\widetilde{f}_i = \{(u_i, z(u_i)), (v_{i+1}, z(v_{i+1}))\}$ lies in $E(\Cay(Q \times \Z_{p^k}, S_0)) \setminus E(\widetilde{\mathcal{F}})$. Since $K$ is a simple cycle in $Q$, all $2R$ base vertices $u_i, v_i$ are pairwise distinct in $Q$, hence all $2R$ lifted endpoints are pairwise distinct in $Q \times \Z_{p^k}$, making $\widetilde{\Gamma} := \widetilde{\mathcal{F}} \triangle \widetilde{K}$ a spanning $2$-regular subgraph.
+
+Third, we invoke \emph{Circle $2$-Cut Topological Invariance} (formalized in Lean~4 as \texttt{lemma4c\_circle\_two\_cut\_order}): orient each $D_j$, inducing a consistent orientation of $\widetilde{D}_j$. If $m_j = 1$ with unique deleted edge $e_a = (x_a \to y_a)$, deleting $\widetilde{e}_a$ leaves a single spanning path of $\widetilde{D}_j$ pairing $(y_a, z(y_a)) \leftrightarrow (x_a, z(x_a))$, matching $D_j \setminus \{e_a\}$. If $m_j = 2$ with two vertex-disjoint directed edges $e_a = (x_a \to y_a)$ and $e_b = (x_b \to y_b)$ oriented forward along $D_j$, there is a \emph{unique} cyclic ordering of two disjoint directed edges on any oriented circle: walking forward along $\widetilde{D}_j$ from $(y_a, z(y_a))$ must first encounter $\widetilde{e}_b$ at $(x_b, z(x_b))$, and from $(y_b, z(y_b))$ must hit $(x_a, z(x_a))$. Hence deleting $\widetilde{e}_a, \widetilde{e}_b$ yields the exact same endpoint pairing $(y_a, z(y_a)) \leftrightarrow (x_b, z(x_b))$ and $(y_b, z(y_b)) \leftrightarrow (x_a, z(x_a))$ as $D_j \setminus \{e_a, e_b\}$, independent of $z, p, k, \vec{\alpha}, \vec{\beta}$. Contracting each path component of $\widetilde{D}_j \setminus \widetilde{K}$ yields a $2$-regular graph on $2R$ vertices isomorphic via $(w, z(w)) \mapsto w$ to the contraction of $\Gamma = \mathcal{F} \triangle K$. Since $\Gamma$ is a single cycle, $\widetilde{\Gamma}$ is a single Hamiltonian cycle of length $q p^k$.
+\end{proof}
+
+\begin{lemma}[Fixed-Modulus Multi-Sheet Zero-Voltage Merge Lemma]
+\label{lem:mod3-merge}
+Suppose $\Cay(Q, \bar{S}_0)$ admits a spanning $2$-factor $\mathcal{F} = \{D_1, \dots, D_s\}$ of pure non-involution $a$-cycles of constant length $d = p$ (with $p$ an odd prime) and constant winding $w(D_j) = p$ along a single generator $a$ with lift $(a, \alpha)$, $\gcd(\alpha, p) = 1$, and involution generator $t$ with lifts $(t, \pm\beta)$, $p \mid \beta$. Then:
+\begin{enumerate}
+  \item For \emph{every $k \ge 1$}, $\gcd(p\alpha, p^k) = p$ is independent of $k, \alpha, \beta$, so each $D_j$ lifts to exactly $p$ vertex-disjoint simple cycles $\widetilde{D}_j^{(0)}, \dots, \widetilde{D}_j^{(p-1)}$ of length $p^k$, where $(q_{j, \ell}, z)$ ($q_{j, \ell} = q_{j, 0} a^\ell$, $0 \le \ell < p$) lies in component $\mathrm{comp}(q_{j, \ell}, z) = (j,\, (z \alpha^{-1} - \ell) \bmod p) \in \{0, \dots, s - 1\} \times \Z_p$.
+  \item Suppose $K = (e_0, f_0, \dots, e_{sp-1}, f_{sp-1})$ is a closed alternating walk of length $2sp$ where each $e_i = (u_i \to v_i)$ is an $a^{\pm 1}$-edge of weight $s_i \alpha$ ($s_i \in \{\pm 1\}$) and each $f_i = (u_i \to v_{i+1})$ is a $t$-bridge of weight $\varepsilon_i \beta$ ($\varepsilon_i \in \{\pm 1\}$) such that $\sum_{i=0}^{sp-1} s_i = 0$, $\sum_{i=0}^{sp-1} \varepsilon_i = 0$, and with $H_0 = 0$, $H_{i+1} = H_i - s_i$, the $sp$ pairs $(j(v_i),\, (H_i - \ell(v_i)) \bmod p)$ visit every element of $\{0, \dots, s - 1\} \times \Z_p$ exactly once.
+\end{enumerate}
+Then $\widetilde{\mathcal{F}} \triangle \widetilde{K}$ is a single Hamiltonian cycle of $\Cay(Q \times \Z_{p^k}, S_0)$ of length $q p^k$ for \emph{all} $k \ge 1$, all $\alpha \in (\Z_{p^k})^\times$, and all $\beta \in p\Z_{p^k}$.
+\end{lemma}
+
+\begin{proof}
+At step $i$, $z(v_i) = H_i \alpha + B_i \beta \pmod{p^k}$ where $B_i = \sum_{m < i} \varepsilon_m$. Since $p \mid \beta$, $B_i \beta \equiv 0 \pmod p$, so $z(v_i)\alpha^{-1} \equiv H_i \pmod p$ holds identically for all $k \ge 1, \alpha, \beta$. Thus $\widetilde{e}_i$ lies in the lifted cycle $\widetilde{D}_{j(v_i)}^{(r_i)}$ with $r_i = (H_i - \ell(v_i)) \bmod p$. Because all $sp$ pairs $(j(v_i), r_i)$ are distinct, $\widetilde{K}$ deletes exactly one edge from each of the $sp$ vertex-disjoint cycles of $\widetilde{\mathcal{F}}$, converting them into $sp$ disjoint Hamiltonian paths linked cyclically by the bridges $\widetilde{f}_i$ into a single Hamiltonian cycle (formalized via \texttt{theorem4b\_var\_cycle\_concat}) closing at $z(v_{sp}) = H_{sp}\alpha + B_{sp}\beta = 0$.
+\end{proof}
+
+% ============================================================================
+\section{Exhaustive Computational Baseline ($|G| < 480$ and Order $144$)}
+% ============================================================================
+
+Let $G$ be a finite non-solvable group with $|G| < 480$ and solvable radical $R = \Rad(G)$. The only non-abelian simple groups of order $< 480$ are $A_5$ ($60$), $\PSL(2, 7)$ ($168$), and $A_6$ ($360$). Since $60^2 > 480$, $G/R$ embeds as $S \le G/R \le \Aut(S)$ for a unique simple group $S$, restricting $|G|$ to $\{60, 120, 168, 180, 240, 300, 336, 360, 420\}$. Standard group-extension classification via Schur multipliers ($M(A_5) \cong M(\PSL(2,7)) \cong C_2$, $M(A_6) \cong C_6$) and $H^2(S_5, C_2) \cong C_2^2$ yields \emph{exact $25$ non-solvable groups of order $< 480$} up to isomorphism:
+\begin{itemize}
+  \item \textbf{Orders $60, 120, 168, 180$ ($6$ groups, also covered by~\cite{WitteMorrisWilk2020}):} $A_5$; $A_5 \times C_2$, $S_5$, $\SL(2,5)$; $\PSL(2,7)$; $A_5 \times C_3$.
+  \item \textbf{Order $240$ ($8$ open-frontier groups):} $A_5 \times C_4$, $A_5 \times C_2^2$, $\SL(2,5) \times C_2$, $\SL(2,5) \circ C_4$, $S_5 \times C_2$, $A_5 \rtimes C_4$, and the two Schur double covers $2.S_5^+$ ($21$ involutions) and $2.S_5^-$ (unique involution $-I$).
+  \item \textbf{Orders $300, 336, 360, 420$ ($11$ open-frontier groups):} $A_5 \times C_5$; $\PSL(2,7) \times C_2$, $\SL(2,7)$, $\PGL(2,7)$; $A_6$, $A_5 \times C_6$, $\SL(2,5) \times C_3$, $A_5 \times S_3$, $S_5 \times C_3$, $C_3 \rtimes S_5$; $A_5 \times C_7$.
+\end{itemize}
+In addition, we verified five diverse non-abelian, non-metacyclic, non-nilpotent groups at the smallest open order $144 = 48 \cdot 3$: $A_4 \times A_4$, $S_4 \times S_3$, $\SL(2,3) \times S_3$, $A\Gamma L(1, 9)$, and $\GL(2,3) \times C_3$.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete exhaustive verification of all $30$ baseline groups (all $25$ non-solvable groups of order $< 480$ plus $5$ open-frontier groups of order $144$). Every orbit representative has an explicit machine-verified Hamiltonian cycle saved in \texttt{certificates/}.}
+\label{tab:baseline30}
+\footnotesize
+\begin{tabular}{@{}lrrrrrrrrc@{}}
+\toprule
+Group & $|G|$ & $|Z|$ & $|G'|$ & $|\Phi|$ & $|\Aut|$ & $|\mathcal{M}|$ & Orbits & Total MSGS & Deg / Rank \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Baseline Non-Solvable Orders $60$--$180$ ($6$ groups)}} \\
+$A_5$ & 60 & 1 & 60 & 1 & 120 & 21 & 20 & 1,095 & 3--6 / 3 \\
+$A_5 \times C_2$ & 120 & 2 & 60 & 1 & 120 & 22 & 127 & 9,195 & 3--7 / 4 \\
+$S_5$ & 120 & 1 & 60 & 1 & 120 & 22 & 91 & 6,830 & 3--7 / 4 \\
+$\SL(2,5)$ & 120 & 2 & 120 & 2 & 120 & 21 & 45 & 2,380 & 4--6 / 3 \\
+$\PSL(2,7)$ & 168 & 1 & 168 & 1 & 336 & 22 & 48 & 7,714 & 3--6 / 4 \\
+$A_5 \times C_3$ & 180 & 3 & 60 & 1 & 240 & 22 & 135 & 12,700 & 3--8 / 4 \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Open-Frontier Order $144$ ($5$ non-metacyclic non-nilpotent groups)}} \\
+$A_4 \times A_4$ & 144 & 1 & 16 & 1 & 1,152 & 12 & 34 & 13,572 & 4--8 / 4 \\
+$S_4 \times S_3$ & 144 & 1 & 36 & 1 & 144 & 13 & 826 & 60,444 & 3--8 / 5 \\
+$\SL(2,3) \times S_3$ & 144 & 2 & 24 & 2 & 288 & 9 & 95 & 8,856 & 4--7 / 4 \\
+$A\Gamma L(1,9)$ & 144 & 1 & 36 & 1 & 144 & 12 & 42 & 4,896 & 3--6 / 3 \\
+$\GL(2,3) \times C_3$ & 144 & 6 & 24 & 2 & 96 & 9 & 209 & 9,840 & 3--7 / 4 \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Open-Frontier Non-Solvable Order $240$ (all $8$ groups)}} \\
+$A_5 \times C_4$ & 240 & 4 & 60 & 2 & 240 & 22 & 393 & 37,720 & 3--8 / 4 \\
+$A_5 \times C_2^2$ & 240 & 4 & 60 & 1 & 720 & 24 & 354 & 151,020 & 3--8 / 5 \\
+$\SL(2,5) \times C_2$ & 240 & 4 & 120 & 2 & 240 & 22 & 228 & 22,560 & 4--7 / 4 \\
+$\SL(2,5) \circ C_4$ & 240 & 4 & 120 & 2 & 240 & 22 & 284 & 38,740 & 3--8 / 4 \\
+$S_5 \times C_2$ & 240 & 2 & 60 & 1 & 240 & 24 & 687 & 111,890 & 3--8 / 5 \\
+$A_5 \rtimes C_4$ & 240 & 2 & 60 & 2 & 240 & 22 & 276 & 34,205 & 3--8 / 4 \\
+$2.S_5^+$ & 240 & 2 & 120 & 2 & 240 & 22 & 201 & 30,340 & 3--7 / 4 \\
+$2.S_5^-$ & 240 & 2 & 120 & 2 & 240 & 22 & 171 & 19,565 & 4--8 / 4 \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Open-Frontier Non-Solvable Orders $300$--$420$ (all $11$ groups)}} \\
+$A_5 \times C_5$ & 300 & 5 & 60 & 1 & 480 & 22 & 203 & 41,300 & 3--8 / 4 \\
+$\PSL(2,7) \times C_2$ & 336 & 2 & 168 & 1 & 336 & 23 & 372 & 82,082 & 3--7 / 5 \\
+$\SL(2,7)$ & 336 & 2 & 336 & 2 & 336 & 22 & 150 & 27,468 & 4--8 / 4 \\
+$\PGL(2,7)$ & 336 & 1 & 168 & 1 & 336 & 58 & 252 & 55,398 & 3--6 / 3 \\
+$A_6$ (simple) & 360 & 1 & 360 & 1 & 1,440 & 52 & 156 & 123,510 & 3--8 / 4 \\
+$A_5 \times C_6$ & 360 & 6 & 60 & 1 & 240 & 23 & 1,334 & 147,900 & 3--9 / 5 \\
+$\SL(2,5) \times C_3$ & 360 & 6 & 120 & 2 & 240 & 22 & 460 & 57,520 & 4--8 / 4 \\
+$A_5 \times S_3$ & 360 & 1 & 180 & 1 & 720 & 25 & 980 & 363,630 & 3--9 / 5 \\
+$S_5 \times C_3$ & 360 & 3 & 60 & 1 & 240 & 23 & 945 & 123,020 & 3--9 / 5 \\
+$C_3 \rtimes S_5$ & 360 & 1 & 180 & 1 & 720 & 25 & 713 & 274,485 & 3--9 / 5 \\
+$A_5 \times C_7$ & 420 & 7 & 60 & 1 & 720 & 22 & 282 & 93,240 & 3--8 / 4 \\
+\midrule
+\textbf{Grand Total ($30$ groups)} & & & & & & & \textbf{10,113} & \textbf{1,973,115} & \textbf{All Ham.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Pigeonhole Completeness Certification.}
+Every certificate in Table~\ref{tab:baseline30} was independently audited by a zero-shared-code Python/Node.js verification suite (\texttt{audit/}) checking: (i) full $O(|G|^3)$ group axioms, pairwise non-isomorphism invariants, and exact $\Aut(G)$ order; (ii) direct vs.\ Frattini-lifted agreement on all $11/11$ groups with $|\Phi(G)| > 1$; (iii) brute-force subset-closure cross-checks on $A_5$ ($1{,}095$ MSGS) and rank-$2$ $A_6$ ($10{,}620$ MSGS); (iv) $60{,}000/60{,}000$ adversarial random MSGS membership hits; and (v) an independent zero-symmetry-breaking, zero-Frattini-lifting MRV exact enumeration matching the exact Orbit-Stabilizer sum $1{,}973{,}115$ across all $30/30$ groups. Since all $10{,}113$ recorded $\Aut(G)$-orbits are pairwise disjoint and their sizes sum to the independently enumerated total MSGS count for every group, completeness follows by the Pigeonhole Principle.
+
+% ============================================================================
+\section{Lifting Theory I: Non-Normal Borel Coset Lifting on $\PSL(2, q)$}
+% ============================================================================
+
+Let $q = p^f \ge 4$ be a prime power, $d = \gcd(2, q - 1)$, $k = (q - 1)/d$, and $G = \PSL(2, q)$ of order $q(q^2 - 1)/d$. The Borel subgroup
+\[
+  B_q = \left\{ \pm \begin{pmatrix} a & b \\ 0 & a^{-1} \end{pmatrix} : a \in \F_q^\times,\, b \in \F_q \right\} \cong U_q \rtimes K_q \cong \F_q \rtimes C_k
+\]
+is the point-stabilizer of $\infty$ in the $2$-transitive action of $G$ on $\PP^1(\F_q) = \F_q \cup \{\infty\}$, with index $m = q + 1$, unipotent radical $U_q = \F_q \times \{0\}$, and diagonal torus $T = \{0\} \times \Z_k$ of order $k$. Identifying $K_q = (\F_q^\times)^2$ (for odd $q$, or $\F_q^\times$ for $q = 2^f$) with $\Z_k$ via a generator $\lambda \in K_q$, multiplication in $B_q$ takes the affine form
+\[
+  (y_1, j_1) \cdot (y_2, j_2) = \bigl(y_1 + \lambda^{j_1} y_2,\; (j_1 + j_2) \bmod k\bigr), \qquad \pi(y, j) := j \in \Z_k.
+\]
+
+\subsection{Bridge Sets, Abelianization, and the Exact Bridge Parity Cocycle Law}
+
+\begin{proposition}[Exact Bridge-Set Size for $2$-Transitive Actions]
+\label{prop:bridge-size}
+Let $G$ act $2$-transitively on $G/H$ ($|G/H| = m \ge 3$) with $2$-point stabilizer order $k = |H|/(m - 1)$. For every $w \in G \setminus H$ and every ordered pair of distinct left cosets $C \neq C'$ of $H$, the $w$-bridge set $E_w(C \to C') := \{x \in C : xw \in C'\}$ is a left translate of a left coset of $T_w := H \cap w H w^{-1}$ and has exact cardinality $|E_w(C \to C')| = k$.
+\end{proposition}
+\begin{proof}
+Writing $C = gH$ and $C' = g'H$ with $g^{-1} g' \notin H$, we have $gh \in E_w(C \to C') \iff h(wH) = (g^{-1}g')H$ in the transitive left action of $H$ on $G/H \setminus \{H\}$, whose point-stabilizer of $wH$ is $T_w = H \cap wHw^{-1}$ of order $|H|/(m-1) = k$.
+\end{proof}
+
+\begin{proposition}[Abelianization and Bipartite Criterion for $B_q$]
+\label{prop:borel-bip}
+For every prime power $q \ge 4$, $[B_q, B_q] = U_q$ and $B_q^{\mathrm{ab}} \cong C_{(q-1)/d}$. Consequently, $B_q$ admits bipartite connected Cayley graphs \emph{if and only if} $q \equiv 1 \pmod 4$. When $q \equiv 1 \pmod 4$, $B_q$ has a unique index-$2$ subgroup $\ker(\chi)$ where $\chi\!\left(\pm\begin{pmatrix} a & b \\ 0 & a^{-1} \end{pmatrix}\right) = \eta(a) := a^{(q-1)/2} \in \{\pm 1\}$ is well-defined because $\eta(-1) = +1$.
+\end{proposition}
+\begin{proof}
+For $g = \pm\mathrm{diag}(a, a^{-1})$ with $a^2 \neq 1$ (which exists as $q \ge 4$) and $u_b = \pm\begin{pmatrix} 1 & b \\ 0 & 1 \end{pmatrix}$, $[g, u_b] = u_{(a^2-1)b}$ surjects onto $U_q$, so $[B_q, B_q] = U_q$ and $B_q^{\mathrm{ab}} \cong C_{(q-1)/d}$. A connected Cayley graph on $B_q$ can be bipartite iff $2 \mid |B_q^{\mathrm{ab}}| = (q-1)/d$, which holds iff $q \equiv 1 \pmod 4$; in that case picking a primitive generator $t$ of $T$ and $tu$ ($u \in U_q \setminus \{1\}$) generates $B_q$ inside $B_q \setminus \ker(\chi)$.
+\end{proof}
+
+\begin{theorem}[Exact Bridge Parity Cocycle Law for $q \equiv 1 \pmod 4$]
+\label{thm:cocycle}
+Let $q = p^f \equiv 1 \pmod 4$ ($q \ge 5$). Fix canonical coset representatives $g_\infty = I$ and $g_z = \begin{pmatrix} z & -1 \\ 1 & 0 \end{pmatrix}$ ($z \in \F_q$) for $C_z = g_z B_q$, and define the fiber $2$-coloring $c(g_z h) := \chi(h) \in \{\pm 1\}$. Let $w = \pm\begin{pmatrix} \alpha & \beta \\ \gamma & \delta \end{pmatrix} \in \PSL(2, q) \setminus B_q$ ($\gamma \neq 0$, $\alpha\delta - \beta\gamma = 1$). Then for every $z \neq z' \in \PP^1(\F_q)$ and every $x = g_z h \in E_w(C_z \to C_{z'})$ with $xw = g_{z'} h'$:
+\begin{enumerate}
+  \item \emph{(Exact Cocycle Formula)} The bridge parity $\varepsilon_w(C_z \to C_{z'}) := c(x)\,c(xw) = \chi(h)\chi(h')$ is independent of $x \in E_w(C_z \to C_{z'})$ and equals
+  \[
+    \varepsilon_w(C_z \to C_{z'}) = \eta(\gamma)\,\eta(r(z, z')), \qquad r(z, z') := \begin{cases} z' - z & z, z' \in \F_q, \\ -1 & z = \infty,\, z' \in \F_q, \\ +1 & z \in \F_q,\, z' = \infty. \end{cases}
+  \]
+  \item \emph{(Balanced Bridge Colors)} Exactly $k/2 = (q - 1)/4$ bridges in $E_w(C_z \to C_{z'})$ have $c(x) = +1$ and exactly $k/2$ have $c(x) = -1$.
+  \item \emph{(Universal Parity-Compatible Ordering)} There exists a cyclic ordering $(C_{z_0}, C_{z_1}, \dots, C_{z_q})$ of $\PP^1(\F_q)$ with $z_0 = \infty$ such that for \emph{every} $w \in \PSL(2, q) \setminus B_q$,
+  \[
+    \prod_{i=0}^{q} \varepsilon_w\bigl(C_{z_i} \to C_{z_{(i+1)\bmod(q+1)}}\bigr) = +1.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Computing $M := g_{z'}^{-1} g_z = \begin{pmatrix} p_0 & q_0 \\ r & s_0 \end{pmatrix}$ gives $r = r(z, z') \neq 0$ in all three cases. For $h = \begin{pmatrix} a & b \\ 0 & a^{-1} \end{pmatrix}$, $h' = Mhw \in B_q \iff (Mhw)_{2,1} = r(a\alpha + b\gamma) + s_0 a^{-1}\gamma = 0$. Since $r\gamma \neq 0$, each $a \in \F_q^\times / \{\pm 1\}$ determines a unique $b \in \F_q$ with $rb\gamma + s_0 a^{-1}\gamma = -ra\alpha$. Multiplying $(a')^{-1} = (Mhw)_{2,2} = ra\beta + rb\delta + s_0 a^{-1}\delta$ by $\gamma$ yields
+\[
+  \gamma (a')^{-1} = ra\beta\gamma + (rb\gamma + s_0 a^{-1}\gamma)\delta = ra(\beta\gamma - \alpha\delta) = -ra.
+\]
+Applying $\eta$ (with $\eta(-1) = +1$ and $\eta((a')^{-1}) = \eta(a')$) gives $\chi(h)\chi(h') = \eta(a)\eta(a') = \eta(\gamma)\eta(r(z,z'))$. (Formalized in Lean~4 as \texttt{theorem4\_3a\_bridge\_cocycle\_identity}.)
+
+(2) As $a$ ranges over the $k = (q - 1)/2$ classes of $\F_q^\times / \{\pm 1\}$, $\eta(a)$ takes $+1$ and $-1$ exactly $k/2$ times each.
+
+(3) For any permutation $(z_1, \dots, z_q)$ of $\F_q$ with $z_0 = \infty$, $q + 1$ is even and $\eta(\pm 1) = +1$, so $\eta(\gamma)^{q+1} = +1$ cancels identically:
+\[
+  \prod_{i=0}^{q} \varepsilon_w(C_{z_i} \to C_{z_{i+1}}) = \prod_{i=1}^{q-1} \eta(z_{i+1} - z_i).
+\]
+Since $|(\F_q^\times)^2| = (q - 1)/2 > q/p$ for all $q = p^f \ge 5$, $(\F_q^\times)^2$ spans $\F_q$ over $\F_p$; choose an $\F_p$-basis $\{e_1, \dots, e_f\} \subseteq (\F_q^\times)^2$. Ordering $\F_q = \bigoplus_{j=1}^f \{0, \dots, p-1\} e_j$ along an $f$-dimensional boustrophedon (snake) path ensures $z_{i+1} - z_i = \pm e_j$ for every $1 \le i \le q - 1$, hence $\eta(z_{i+1} - z_i) = \eta(\pm 1)\eta(e_j) = +1$. (Formalized in Lean~4 as \texttt{theorem4\_3b\_boustrophedon\_cocycle\_trivial} and \texttt{theorem4\_3c\_bipartite\_boustrophedon\_closure}.)
+\end{proof}
+
+\subsection{Weakened Torus-Coset Reachability Criterion}
+
+For a symmetric generating set $S_B$ of $B_q$, define the Hamiltonian-reachable set from $1$:
+\[
+  R(B_q, S_B) := \{\, h \in B_q \setminus \{1\} : \text{there is a Hamiltonian path } 1 \to h \text{ in } \Cay(B_q, S_B) \,\}.
+\]
+Reversing and left-translating by $h^{-1}$ shows $R(B_q, S_B) = R(B_q, S_B)^{-1}$.
+
+\begin{theorem}[Weakened Bridge-Endpoint Spliceability / Torus-Coset Reachability Criterion]
+\label{thm:weakened-borel}
+Let $q = p^f \ge 7$ be a prime power ($k = (q - 1)/d \ge 3$), let $S = S^{-1}$ generate $\PSL(2, q)$ with $\langle S_B \rangle = B_q$, and fix any bridge $w \in S \setminus B_q$ with conjugate tori $T_w = B_q \cap w B_q w^{-1}$ and $T_{w^{-1}} = B_q \cap w^{-1} B_q w$.
+\begin{enumerate}
+  \item \textbf{(Case A --- Non-bipartite fiber)} If $|R(B_q, S_B) \cap O| \ge \lfloor k/2 \rfloor + 1$ for every left coset $O = b T'$ ($b \in B_q$, $T' \in \{T_w, T_{w^{-1}}\}$), then $\Cay(\PSL(2, q), S)$ admits an explicit $1$-pass Borel coset-lifted Hamiltonian cycle.
+  \item \textbf{(Case B --- Bipartite fiber, $q \equiv 1 \pmod 4$, $k \ge 4$ even)} Setting $O^- := \{h \in O : \chi(h) = -1\}$, if $|R(B_q, S_B) \cap O^-| \ge \lfloor k/4 \rfloor + 1$ for every left coset $O = b T'$ ($T' \in \{T_w, T_{w^{-1}}\}$), then $\Cay(\PSL(2, q), S)$ admits an explicit $1$-pass Borel coset-lifted Hamiltonian cycle.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $R := R(B_q, S_B)$. By Proposition~\ref{prop:bridge-size}, for any $z \neq z'$ and $x \in C_z$, $x^{-1} E_w(C_z \to C_{z'})$ is a left coset of $T_w$ of size $k$.
+In Case~A, fix any cyclic ordering $(C_{z_0}, \dots, C_{z_q})$ of $\PP^1(\F_q)$, pick $v_0 \in E_w(C_{z_0} \to C_{z_1})$, and set $u_1 = v_0 w$. Inductively for $i = 1, \dots, q - 1$, $O_i := u_i^{-1} E_w(C_{z_i} \to C_{z_{i+1}})$ has $|R \cap O_i| \ge \lfloor k/2 \rfloor + 1 \ge 2$, so we choose $v_i \in E_w(C_{z_i} \to C_{z_{i+1}})$ with $u_i^{-1} v_i \in R$ and set $u_{i+1} = v_i w$. At the closing coset $C_{z_q}$, set $E := E_w(C_{z_q} \to C_{z_0})$ ($|E| = k$), $A := \{v_q \in E : u_q^{-1} v_q \in R\}$, and $B := \{v_q \in E : (v_q w)^{-1} v_0 \in R\} = \{v_q \in E : v_0^{-1}(v_q w) \in R\}$. As $v_q$ ranges over $E$, $u_q^{-1} v_q$ bijects onto a left coset of $T_w$ and $v_0^{-1}(v_q w)$ bijects onto a left coset of $T_{w^{-1}}$ (via $E_{w^{-1}}(C_{z_0} \to C_{z_q})$). Hence $|A| + |B| \ge 2(\lfloor k/2 \rfloor + 1) > k = |E|$, so by the Pigeonhole Principle $\exists v_q \in A \cap B$. Setting $u_0 = v_q w$ yields Hamiltonian paths $P_i : u_i \to v_i$ in every coset $C_{z_i}$, which concatenate via \texttt{theorem3\_coset\_lifting\_concat} into a $1$-pass Hamiltonian cycle.
+
+In Case~B, fix the parity-compatible ordering of Theorem~\ref{thm:cocycle}(3) and pick $v_0 \in E_w(C_{z_0} \to C_{z_1})$ with $c(v_0) = +1$. For $i = 1, \dots, q - 1$, pick $v_i \in E_i^{\mathrm{opp}} := \{v \in E_w(C_{z_i} \to C_{z_{i+1}}) : c(v) = -c(u_i)\}$ with $u_i^{-1} v_i \in R$ (possible since $|R \cap O_i^-| \ge \lfloor k/4 \rfloor + 1 \ge 1$). At $i = q$, set $E^{\mathrm{opp}} := \{v_q \in E_w(C_{z_q} \to C_{z_0}) : c(v_q) = -c(u_q)\}$ ($|E^{\mathrm{opp}}| = k/2$). By Theorem~\ref{thm:cocycle}(3) and \texttt{lemma3b\_bipartite\_parity\_closure}, every $v_q \in E^{\mathrm{opp}}$ forces $c(v_q w) = (-1)^q (+1) c(v_0) = -c(v_0)$, so $v_q \mapsto u_q^{-1} v_q$ bijects $E^{\mathrm{opp}}$ onto $O_1^-$ and $v_q \mapsto v_0^{-1}(v_q w)$ bijects $E^{\mathrm{opp}}$ onto $O_2^-$. By Pigeonhole on $E^{\mathrm{opp}}$, $|A \cap E^{\mathrm{opp}}| + |B \cap E^{\mathrm{opp}}| \ge 2(\lfloor k/4 \rfloor + 1) > k/2$, yielding $v_q \in A \cap B \cap E^{\mathrm{opp}}$ and closing the $1$-pass Hamiltonian cycle.
+\end{proof}
+
+\begin{corollary}[Coset-Transversal Criterion]
+\label{cor:transversal}
+Every left coset $O = b T'$ of a conjugate torus is a transversal of $B_q / U_q$. Thus Theorem~\ref{thm:weakened-borel} holds unconditionally if $\pi^{-1}(J) \subseteq R(B_q, S_B)$ for some $J \subseteq \Z_k \setminus \{0\}$ with $|J| \ge \lfloor k/2 \rfloor + 1$ (Case~A), or for some $J^- \subseteq \{j \in \Z_k : j \text{ odd}\}$ with $|J^-| \ge \lfloor k/4 \rfloor + 1$ (Case~B).
+\end{corollary}
+
+\subsection{Unconditional Prime Case~I Theorem ($p \ge 7$)}
+
+\begin{proposition}[Classification of MSGS of $B_p$]
+\label{prop:bp-msgs}
+For every prime $p \ge 7$ ($k = (p - 1)/2 \ge 3$), every MSGS $S$ of $B_p$ is $\Aut(B_p)$-equivalent to exactly one of three disjoint types:
+\begin{enumerate}
+  \item \textbf{Case~I ($S \cap U_p \neq \emptyset$):} $S = \{(\pm 1, 0)\} \cup (\{0\} \times \bar{S})$ with $\bar{S}$ an MSGS of $C_k$; $\Cay(B_p, S)$ is never bipartite.
+  \item \textbf{Subcase~IIa ($S \cap U_p = \emptyset$, $\pi|_S$ not injective):} Always rank $2$, degree $4$, normalized (upon replacing $\lambda$ by $\mu = \lambda^r$, $\gcd(r, k) = 1$) to $S = \{s_1^{\pm 1}, s_2^{\pm 1}\}$ with $s_1 = (0, +1)$, $s_2 = (1, +1)$; bipartite iff $k$ is even ($p \equiv 1 \pmod 4$).
+  \item \textbf{Subcase~IIb ($S \cap U_p = \emptyset$, $\pi|_S$ injective):} Rank $\ge 2$, degree $|S| = |\pi(S)| \ge 3$, non-abelian, with $\langle \pi(S) \rangle = C_k$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Since $B_p$ is a Frobenius group with prime-order kernel $U_p$, every subgroup either contains $U_p$ or lies in a unique conjugate torus $T_c$ (abelian). In Case~I, $S \cap U_p = \{u, u^{-1}\}$ generates $U_p$, forcing $S \setminus \{u, u^{-1}\} \subseteq T_c$ abelian; $\Aut(B_p)$ normalizes $T_c \to T$ and $u \to (1, 0)$. In Subcase~IIa, two pairs $p(s_1) \neq p(s_2)$ with $\pi(s_1) = \pi(s_2) = r \neq 0$ lie in distinct tori $T_1 \neq T_2$; any third pair $p(t)$ lies outside at least one of $T_1, T_2$ (say $T_1$), making $[s_1, t] \neq 1$ and $p(s_2)$ redundant. In Subcase~IIb, $C_k$ has at most one involution, so two distinct atomic pairs have total degree $\ge 3$.
+\end{proof}
+
+\begin{lemma}[Two-Column $8$-Shift Lemma]
+\label{lem:8shift}
+Let $p \ge 7$ be prime, and let $C_A, C_B$ be disjoint $p$-cycles on $\F_p \times \{A\}$ (step $\pm a$) and $\F_p \times \{B\}$ (step $\pm b$) with $a, b \in \F_p^\times$, $a \neq b$, joined by the identity matching $(y, A) \leftrightarrow (y, B)$. Let $D(a, b) \subseteq \F_p$ be the set of shifts $s$ admitting a Hamiltonian path $(0, A) \to (s, B)$ in $C_A \cup C_B$.
+\begin{enumerate}
+  \item If $b \equiv -a \pmod p$, then $D(a, -a) = \F_p$ ($|D(a, -a)| = p \ge 7$).
+  \item If $b \not\equiv \pm a \pmod p$, then $D(a, b) \supseteq D_2(a, b) := \{\pm a \pm b,\allowbreak\; \pm 2a,\allowbreak\; \pm 2b,\allowbreak\; \pm 2a \pm 2b\} \pmod p$, with $|D_2(a, b)| \ge 8$ for every prime $p \ge 11$ (and $|D_2(a, b)| \ge 6$ for $p = 7$).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $b = -a$, $C_A \cup C_B \cong C_p \square K_2$: for even $x^* = sa^{-1} = 2m$, execute $m$ alternating rungs $(2ia, A) \to (2ia, B) \to ((2i+1)a, B) \to ((2i+1)a, A)$ and finish with a single loop around the remaining $p - 2m$ rungs; for odd $x^*$, replace $a$ by $-a$.
+
+For $b \not\equiv \pm a \pmod p$, we give four explicit families of paths $(0, A) \to (s, B)$:
+\begin{itemize}
+  \item \emph{Type~1 ($\epsilon_1 a + \epsilon_2 b$, $\epsilon_i \in \{\pm 1\}$):} Walk $-\epsilon_1 a$ for $p - 1$ steps in $C_A$ to $(\epsilon_1 a, A)$, cross to $C_B$, and walk $-\epsilon_2 b$ for $p - 1$ steps to $(\epsilon_1 a + \epsilon_2 b, B)$.
+  \item \emph{Type~2 ($-2a'$, $a' \in \{\pm a\}$):} Fix $b' = b$ and let $t \in \{0, \dots, p-2\}$ satisfy $(t+2)a' \equiv b' \pmod p$ ($t \neq p-1$ since $b' \neq a'$). Set $u = ta'$, $v = -a'$, $w = (t+1)a' = v + b'$. Walk $+a'$ in $C_A$ from $0$ to $u$; cross to $C_B$ and walk $+b'$ to $v$ (stopping strictly before $w$ since $w - u = a' \neq 0$); cross to $(v, A)$ and walk $-a'$ to $(w, A)$ (exhausting $C_A$); cross to $(w, B) = (v + b', B)$ and walk $+b'$ through the rest of $C_B$, ending at $u - b' = -2a'$.
+  \item \emph{Type~3 ($\pm 2b$):} Apply Type~2 with $(C_A, a) \leftrightarrow (C_B, b)$, reverse, and translate by $\pm 2b$.
+  \item \emph{Type~4 ($-2a' - 2b'$, $a' \in \{\pm a\}, b' \in \{\pm b\}$):} Let $t \in \{0, \dots, p-2\}$ satisfy $(t+2)a' \equiv -b' \pmod p$, and set $u = ta'$, $v = (t+1)a'$, $w = -a' = v + b'$. Walk $+a'$ in $C_A$ from $0$ to $u$; cross to $C_B$ and walk $+b'$ to $v$; cross to $(v, A)$ and walk $+a'$ to $(w, A)$ (exhausting $C_A$); cross to $(w, B)$ and walk $+b'$ to $u - b' = -2a' - 2b'$.
+\end{itemize}
+For the cardinality bound, set $r := ba^{-1} \in \F_p^\times \setminus \{\pm 1\}$. If $r \notin \{\pm 3, \pm 3^{-1}\}$, the eight residues $\{\pm(r+1), \pm(r-1), \pm 2, \pm 2r\}$ are pairwise distinct. If $r = \pm 3$ (or symmetrically $r = \pm 3^{-1}$), $a^{-1} D_2(a, b) \supseteq \{\pm 2, \pm 4, \pm 6, \pm 8\}$, which are pairwise distinct for all primes $p \ge 11$ (and yield $6$ distinct residues for $p = 7$).
+\end{proof}
+
+\begin{lemma}[Universal Zipper Return Lemma]
+\label{lem:zipper}
+Let $L_0, L_1, \dots, L_\ell$ ($\ell \ge 0$) be a path of $\ell + 1$ $p$-cycle columns with vertical steps $\delta_i \in \F_p^\times$, joined by identity matchings $(y, L_i) \leftrightarrow (y, L_{i+1})$. For every $x_0 \in \F_p$ and $\sigma \in \{\pm 1\}$, there is an explicit Hamiltonian path of $L_0 \cup \dots \cup L_\ell$ from $(x_0, L_0)$ to $(x_0 + (-1)^{\ell+1}\sigma \delta_\ell,\, L_0)$.
+\end{lemma}
+\begin{proof}
+By induction on $\ell$. For $\ell = 0$, walk $+\sigma \delta_0$ for $p - 1$ steps in $L_0$ to $(x_0 - \sigma\delta_0, L_0)$. For $\ell \ge 1$, let $\Delta := (-1)^\ell \sigma \delta_\ell \neq 0$ and let $t \in \{0, \dots, p-2\}$ satisfy $(t+1)\delta_0 \equiv -\Delta \pmod p$. Walk $+\delta_0$ for $t$ steps in $L_0$ to $u = x_0 + t\delta_0$; cross to $(u, L_1)$ and traverse the inductive path of $L_1 \cup \dots \cup L_\ell$ to $(u + \Delta, L_1) = (x_0 - \delta_0, L_1)$; cross back to $(x_0 - \delta_0, L_0)$ and walk $-\delta_0$ for $p - 2 - t$ steps, exhausting $L_0$ at $x_0 + (t+1)\delta_0 = x_0 - \Delta = x_0 + (-1)^{\ell+1}\sigma\delta_\ell$.
+\end{proof}
+
+\begin{theorem}[Unconditional Case~I Path Theorem for All Primes $p \ge 7$]
+\label{thm:case1-prime}
+For every prime $p \ge 7$ and every symmetric generating set $S_B$ of $B_p$ with $S_B \cap U_p \neq \emptyset$, at least $\lfloor k/2 \rfloor + 1$ non-trivial $U_p$-cosets are completely reachable from $1$ in $\Cay(B_p, S_B)$. Consequently, Main Theorem~I(2) holds unconditionally for all primes $p \ge 7$.
+\end{theorem}
+\begin{proof}
+Pick any non-identity element $u \in S_B \cap U_p$, and normalize via $\Aut(B_p)$ so that $(\pm 1, 0) \in S_B$. Because $\pi(S_B \setminus U_p)$ generates $C_k$, choose a minimal symmetric generating set $\overline{S} \subseteq \pi(S_B \setminus U_p)$, and for each atomic inverse pair of $\overline{S}$ pick one symmetric lift in $S_B \setminus U_p$ to form $S_T \subseteq S_B \setminus U_p$. (When $k$ is even and $j = k/2 \in \overline{S}$, we have $\lambda^{k/2} = -1$, so any lift $(b, k/2) \in B_p$ automatically satisfies $(b, k/2)^2 = (b + \lambda^{k/2} b, 0) = (0, 0)$ and is therefore a symmetric involution.) Setting $S_0 := \{(\pm 1, 0)\} \cup S_T \subseteq S_B$, the Cayley graph $\Cay(B_p, S_0)$ is a spanning subgraph of $\Cay(B_p, S_B)$.
+
+For any spanning path $P = (v_0 = 0, v_1, \dots, v_{k-1})$ of $\Cay(C_k, \overline{S})$, let $s_i = (b_i, v_{i+1} - v_i) \in S_T$ be the unique lift of the edge $v_i \to v_{i+1}$; right multiplication by $s_i$ induces the shifted matching $(y, v_i) \mapsto (y + \lambda^{v_i} b_i, v_{i+1})$. Define the cumulative column offsets $\tau_0 = 0$ and $\tau_{i+1} = \tau_i + \lambda^{v_i} b_i \in \F_p$, and apply the column-wise bijection $\Phi(y, v_i) := (y - \tau_i, v_i)$. Under $\Phi$, each column $C_{v_i} = \F_p \times \{v_i\}$ retains its vertical $p$-cycle step $\pm\delta_{v_i} = \pm\lambda^{v_i} \in (\F_p^\times)^2$ (pairwise distinct across columns), while all $k - 1$ inter-column matchings along $P$ simultaneously untwist to identity matchings $(y, v_i) \leftrightarrow (y, v_{i+1})$. Crucially, every construction below---both direct traversal along a spanning path of $\Cay(C_k, \overline{S})$, and the forward arc plus Lemma~\ref{lem:zipper} (Zipper Return) in Subcases~Ia and~Ib---uses only a single spanning path of $\Cay(C_k, \overline{S})$ for each target coset (never simultaneously using a cycle's closing edge). Hence Lemmas~\ref{lem:8shift} and~\ref{lem:zipper} apply verbatim in untwisted coordinates; moreover, reaching all $p$ residues in column $C_{v_m}$ is invariant under the translation $y \mapsto y + \tau_m$, so the entire coset $\pi^{-1}(v_m)$ is completely reachable from $(0, 0)$.
+
+First, along any Hamiltonian path $(v_0 = 0, \dots, v_{k-1} = j^*)$ of $\Cay(C_k, \overline{S})$, pairing into $s = \lfloor k/2 \rfloor$ two-column blocks (each of shift size $\ge 6$ by Lemma~\ref{lem:8shift}) plus at most one single column (shift size $2$) yields by Cauchy--Davenport~\cite{Cauchy1813,Davenport1935} a shift set of size $\ge \min(p, 5s + 1) = p$ (for $k = 2s$) or $\ge \min(p, 5s + 2) = p$ (for $k = 2s + 1$). Thus every target coset $j^*$ admitting a Hamiltonian path $0 \to j^*$ in $\Cay(C_k, \overline{S})$ is completely reachable.
+
+\emph{Subcase~Ib ($\deg(\Cay(C_k, \overline{S})) \ge 3$):} By Chen--Quimpo~\cite{ChenQuimpo1981}, $\Cay(C_k, \overline{S})$ is either Hamiltonian-connected (all $k - 1 \ge \lfloor k/2 \rfloor + 1$ non-trivial cosets reachable) or bipartite Hamiltonian-laceable (all $k/2$ odd cosets reachable; since every generator in $\overline{S}$ must be odd in $\Z_k$ yet cannot be coprime to $k$ by minimality, $k$ must be divisible by $2$ and at least two distinct odd primes, forcing $k \ge 2 \cdot 3 \cdot 5 = 30$ and $s = k/2 \ge 15$). In the bipartite case, adding one even coset $c_{k-2}$ along a Hamiltonian cycle $\bar{C} = (c_0, \dots, c_{k-1})$ via $s - 1$ forward pairs plus Zipper Return on $(c_{k-2}, c_{k-1})$ yields shift size $\ge \min(p, 6(s-1) + 2 - (s-1)) = \min(p, 5s - 3) = p$ (since $s \ge 15 \ge 4$), giving $k/2 + 1$ cosets.
+
+\emph{Subcase~Ia ($\deg(\Cay(C_k, \overline{S})) = 2$, cycle $\bar{C} = (c_0, \dots, c_{k-1})$):} Orienting $\bar{C}$ so that $c_m$ sits at distance $M := \max(m, k - m)$, traversing the forward arc $(c_0, \dots, c_{M-1})$ in $\lfloor M/2 \rfloor$ pairs (shift size $\ge 8$ for $p \ge 11$) plus $(M \bmod 2)$ single column and finishing $(c_M, \dots, c_{k-1})$ via Lemma~\ref{lem:zipper} (shift size $2$) gives Cauchy--Davenport lower bound $L(M) = 7(M/2) + 2$ ($M$ even) or $7(M-1)/2 + 3$ ($M$ odd).
+\begin{itemize}
+  \item For $p = 7$ ($k = 3$): $m \in \{1, 2\}$ both have $M = 2 = k - 1$, giving $2 = \lfloor 3/2 \rfloor + 1$ cosets.
+  \item For $p = 11$ ($k = 5$): $m \in \{1, 4\}$ give $2$ cosets. For $m = 2$ ($M = 3$), we obtain $A + B_1 + B_2 \subseteq \F_{11}$ with $|A| \ge 8$, $B_1 = \{\pm\delta_{c_3}\}$, $B_2 = \{\pm\delta_{c_1}\}$. By Cauchy--Davenport, $|A + B_1| \ge 9$. Note that for any $Y \subseteq \F_p$ ($1 \le |Y| \le p - 1$) and $2$-element set $B = \{0, d\}$ ($d \neq 0$), $|Y + B| = |Y| + 1$ holds if and only if $Y$ is a single arithmetic progression of common difference $d$ (directly, since $|(Y + d) \setminus Y| = 1$, cf.\ Vosper~\cite{Vosper1956}). If $|A + B_1| = 9$, then $X := A + B_1$ is an arithmetic progression of length $9$ and common difference $2\delta_{c_3}$ (unique up to sign since $|\F_{11} \setminus X| = 2$). Because $11 \equiv 3 \pmod 4$, $-1 \notin (\F_{11}^\times)^2$, so $2\delta_{c_1} \neq \pm 2\delta_{c_3}$; hence $X$ is not an arithmetic progression of step $2\delta_{c_1}$, forcing $|X + B_2| \ge 9 + 2 = 11$ and reaching a $3$-rd coset.
+  \item For all primes $p \ge 13$ ($k = 4a + r_0 \ge 6$): choosing $M = 3a - 1, 3a, 3a + 1, 3a + 2$ for $r_0 = 0, 1, 2, 3$ respectively satisfies $2(k - M) \ge \lfloor k/2 \rfloor + 1$ and $L(M) \ge 8a + 2r_0 + 1 = p$ in every parity subcase (since $5a \ge 10$ for $r_0 = 0, a \ge 2$ even; $5a \ge 7$ for $r_0 = 1, a \ge 2$; $5a \ge 4$ for $r_0 = 2, a \ge 1$; $5a \ge 1$ for $r_0 = 3, a \ge 1$).
+\end{itemize}
+Applying Corollary~\ref{cor:transversal} and Theorem~\ref{thm:weakened-borel} completes the proof.
+\end{proof}
+
+\subsection{Unconditional Prime-Power Unipotent-Generating Theorem ($q = p^f \ge 7$)}
+
+\begin{theorem}[Unconditional Fiber Theorem When $\langle S_B \cap U_q \rangle = U_q$]
+\label{thm:prime-power-unip}
+For every prime power $q = p^f \ge 7$ ($f \ge 2$) and every symmetric generating set $S_B$ of $B_q$ such that $S_U := S_B \cap U_q$ generates $U_q \cong \Z_p^f$, \emph{every} non-trivial $U_q$-coset $\pi^{-1}(j^*)$ ($j^* \in \Z_k \setminus \{0\}$) is completely reachable from $1$ in $\Cay(B_q, S_B)$. Consequently, Main Theorem~I(3) holds unconditionally.
+\end{theorem}
+\begin{proof}
+Fix a Hamiltonian cycle $\bar{C} = (c_0 = 0, c_1, \dots, c_{k-1})$ of $\Cay(C_k, \pi(S_B) \setminus \{0\})$ and one lift $s_i \in S_B$ per edge $c_i \to c_{i+1}$, inducing affine bijection matchings $M_i : C_i \xrightarrow{\sim} C_{i+1}$ between columns $C_i = \F_q \times \{c_i\}$. Each $C_i$ is isomorphic to $\Cay(U_q, S_U)$ of degree $|S_U| \ge f \ge 3$ (for $p = 2$, $f \ge 3$; for $p$ odd, $|S_U| \ge 2f \ge 4$).
+
+\emph{Case~1 ($\Cay(U_q, S_U)$ non-bipartite, automatic for odd $p$):} By Chen--Quimpo~\cite{ChenQuimpo1981}, every $C_i$ is Hamiltonian-connected. By backward induction on $m$, for any $y_{\mathrm{in}} \neq y_{\mathrm{out}} \in \F_q$, $C_m \cup \dots \cup C_{k-1}$ has a Hamiltonian path $(y_{\mathrm{in}}, C_m) \to (y_{\mathrm{out}}, C_m)$ (delete any edge $\{a, b\}$ of a Hamiltonian path $y_{\mathrm{in}} \to y_{\mathrm{out}}$ in $C_m$ and splice through $C_{m+1} \cup \dots \cup C_{k-1}$ from $M_m(a)$ to $M_m(b)$). For any $(y^*, c_m)$ ($m \ge 1$), walk $C_0 \to \dots \to C_{m-1}$ exiting into $C_m$ at any $y_{\mathrm{in}} \neq y^*$ (possible since $q \ge 8$) and finish via the inductive splice.
+
+\emph{Case~2 ($q = 2^f \ge 8$, $\Cay(U_q, S_U)$ bipartite):} Let $\phi_0 : \F_{2^f} \to \F_2$ be the unique non-zero $\F_2$-linear bipartition functional ($\phi_0|_{S_U} \equiv 1$); by Chen--Quimpo each column $C_i$ is Hamiltonian-laceable with twisted functional $\phi_{c_i}(y) := \phi_0(\lambda^{-c_i} y)$. Crucially, for distinct $c_i \neq c_j$, $\phi_{c_i} \neq \phi_{c_j}$ because $\lambda^{-c_i} + \lambda^{-c_j} \in \F_{2^f}^\times$ and $\phi_0 \not\equiv 0$. First, by backward induction, for any $y_{\mathrm{in}}, y_{\mathrm{out}}$ with $\phi_{c_m}(y_{\mathrm{in}}) \neq \phi_{c_m}(y_{\mathrm{out}})$, a Hamiltonian path $P$ of $C_m$ visits all of $\F_{2^f}$, so the non-constant affine functional $\phi_{c_{m+1}} \circ M_m$ must change parity across at least one edge $\{a, b\} \in P$; splicing into $C_{m+1} \cup \dots \cup C_{k-1}$ from $M_m(a)$ to $M_m(b)$ completes the inductive splice. Second, because $\phi_{c_{m-1}}$ and $\phi_{c_m} \circ M_{m-1}$ have distinct non-zero linear parts, the pair $(\phi_{c_{m-1}}(y),\, \phi_{c_m}(M_{m-1}(y)))$ takes all four values in $\F_2^2$ equally often ($2^{f-2} \ge 2$ times each, as $f \ge 3$). Hence we can exit $C_{m-1}$ at a vertex $y_{\mathrm{exit}}$ simultaneously having opposite $\phi_{c_{m-1}}$-parity to the entry of $C_{m-1}$ and opposite $\phi_{c_m}$-parity to $y^*$ after applying $M_{m-1}$, reaching $(y^*, c_m)$ for every $y^* \in \F_{2^f}$ and $m \ge 1$.
+\end{proof}
+
+\subsection{Subcases IIa/IIb: Partial Unconditional Results and Open Boundaries}
+
+\begin{proposition}[Subcase~IIa Subset-Sum Theorem \& Cubic Cycle-Hopping Obstruction]
+\label{prop:subcase2}
+\begin{enumerate}
+  \item For every prime $p \equiv 1 \pmod 4$ ($p \ge 13$, $k$ even) and every Subcase~IIa MSGS $S_B = \{s_1^{\pm 1}, s_2^{\pm 1}\}$ of $B_p$, partitioning $B_p$ into $k/2$ alternating $2p$-cycles $Z_{2i, 2i+1}$ produces deterministic Hamiltonian paths from $(0, 0)$ to $(y^*, k - 1)$ for every $y^* \in \Sigma(\{1, \mu, \dots, \mu^{k-2}\})$, which equals $\F_p$ by the Dias da Silva--Hamidoune Theorem~\cite{DiasDaSilvaHamidoune1994} for all $p \ge 23$ (and directly for $p \in \{13, 17\}$). By symmetry, both odd cosets $\pi^{-1}(1)$ and $\pi^{-1}(k - 1)$ are completely reachable (unconditionally satisfying Theorem~\ref{thm:weakened-borel} at $p = 13$).
+  \item For any cubic Subcase~IIb MSGS $S_B = \{s_1^{\pm 1}, t\}$ ($s_1 = (0, +1)$, involution $t = (1, k/2)$), because $\mu^{k/2} = -1$, every unbroken $T_0$-cycle-hop $(y, c) \mapsto (y', c')$ satisfies $y' = y - \mu^{c'}$ depending solely on $c'$. In particular, in $B_{13}$ ($k = 6$), $\mu^0 + \mu^2 + \mu^4 = 0$, proving pure $T_0$-cycle-hopping is algebraically impossible; any general proof for cubic Subcase~IIb must split the horizontal $k$-cycles.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{Open cases and limitations of Lifting Theory I.}
+A uniform all-$q$ algebraic proof of Theorem~\ref{thm:weakened-borel}'s reachability threshold remains open for: (i) Subcase~IIa when $p \equiv 3 \pmod 4$ ($p \ge 11$) or $p \equiv 1 \pmod 4$ with $p \ge 17$ (needing $\ge 3$ odd cosets), (ii) Subcase~IIb in general, and (iii) minimal Case~I orbits of non-prime $B_{p^f}$ ($f \ge 2$), where irreducibility of $K_q$ on $\F_q$ forces $|S_B \cap U_q|$ to have rank $1$ and fragments each column $C_j$ into $p^{f-1}$ disjoint $p$-cycles.
+
+\subsection{Computational Verification: $9$ Borel Groups, $224$-Orbit Dichotomy, and $\PSL(2, 16)$}
+
+\begin{table}[htbp]
+\centering
+\caption{Exhaustive verification of full Hamiltonian-connectedness (HC) / Hamiltonian-laceability (HL) across all $62/62$ $\Aut(B_q)$-orbits of $9$ Borel groups ($B_7$ through $B_{25}$), plus deterministic constructor validation ($2{,}299$ paths, including stress tests on $B_{23}, B_{29}, B_{37}$).}
+\label{tab:borel9}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcrrrrccrr@{}}
+\toprule
+Borel $B_q$ & $q=p^f$ & Order & $k$ & $|\Aut|$ & Orbits & Total MSGS & Case I/IIa/IIb & HC / HL & Verified Paths \\
+\midrule
+$B_7$ & $7^1$ & 21 & 3 & 42 & 2 & 42 & 1 / 1 / 0 & 2/2 \;|\; 0/0 & 22 \\
+$B_{11}$ & $11^1$ & 55 & 5 & 110 & 5 & 330 & 2 / 2 / 1 & 5/5 \;|\; 0/0 & 170 \\
+$B_{13}$ & $13^1$ & 78 & 6 & 156 & 6 & 702 & 2 / 1 / 3 & 4/4 \;|\; 2/2 & 296 \\
+$B_{17}$ & $17^1$ & 136 & 8 & 272 & 9 & 1,904 & 2 / 2 / 5 & 6/6 \;|\; 3/3 & 822 \\
+$B_{19}$ & $19^1$ & 171 & 9 & 342 & 12 & 3,078 & 3 / 3 / 6 & 12/12 \;|\; 0/0 & 1,554 \\
+\midrule
+$B_8$ & $2^3$ & 56 & 7 & 168 & 3 & 420 & 1 / 1 / 1 & 3/3 \;|\; 0/0 & 141 \\
+$B_9$ & $3^2$ & 36 & 4 & 144 & 3 & 144 & 1 / 1 / 1 & 2/2 \;|\; 1/1 & 37 \\
+$B_{16}$ & $2^4$ & 240 & 15 & 960 & 9 & 6,720 & 2 / 1 / 6 & 9/9 \;|\; 0/0 & 1,697 \\
+$B_{25}$ & $5^2$ & 300 & 12 & 1,200 & 13 & 9,600 & 3 / 1 / 9 & 10/10 \;|\; 3/3 & 2,170 \\
+\midrule
+\textbf{Total ($9$ groups)} & & & & & \textbf{62} & \textbf{22,940} & \textbf{17 / 13 / 32} & \textbf{53/53 \;|\; 9/9} & \textbf{6,909} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+At the exact boundary $q = 5$, $B_5 \cong D_{10}$ admits a degree-$2$ cycle orbit $C_{10}$ that is not Hamiltonian-laceable (causing $6/8$ Borel-generating orbits of $A_5$ to fail $1$-pass lifting); for all $q \ge 7$, every connected Cayley graph on $B_q$ has degree $\ge 3$. Exhaustive coset-structure mining across all $224$ $\Aut(G)$-orbits of $A_5, \PSL(2,7), A_6$ confirms complete $1$-pass Borel lifting on all Borel-generating orbits for $q \ge 7$ ($11/11$ in $\PSL(2,7)$, $43/43$ in $A_6$ including all $5$ bipartite $B_9$ fibers). Furthermore, \emph{targeted} large-order verification (\texttt{theory/psl2\_large\_verify.js}) confirms $20/20$ deterministic $1$-pass Borel lifts (including $4/4$ bipartite $B_{13}$ fibers and cubic $B_{16}$ fibers of order $240$) and $24/24$ sparse non-Borel MSGS across $\PSL(2, 11)$ ($660$), $\PSL(2, 13)$ ($1{,}092$), and $\PSL(2, 16)$ ($4{,}080$), plus $1{,}699{,}392$ exact Bridge Parity Cocycle checks with zero mismatches.
+
+% ============================================================================
+\section{Lifting Theory II: Unconditional Prime-Power Direct Products $Q \times \Z_{p^k}$}
+% ============================================================================
+
+\subsection{Winding-Lattice Unimodularity and Proof of Main Theorem~II}
+
+Let $Q$ be a finite perfect group ($[Q, Q] = Q$). For an MSGS $\bar{S}$ of $Q$ with $r$ non-involution inverse pairs $\{s_1, s_1^{-1}\}, \dots, \{s_r, s_r^{-1}\}$, each Hamiltonian cycle $\bar{C}$ of $\Cay(Q, \bar{S})$ has an integer \emph{winding vector} $w(\bar{C}) = (n_1, \dots, n_r) \in \Z^r$ where $n_i = \#\{\text{steps } s_i\} - \#\{\text{steps } s_i^{-1}\}$. Let $W(\bar{S}) \in \Z^{t \times r}$ be the matrix whose rows are the winding vectors of a certified set of Hamiltonian cycles of $\Cay(Q, \bar{S})$, and let $(d_1, \dots, d_r)$ ($d_1 \mid \dots \mid d_r$) be its exact integer Smith Normal Form (SNF) invariant factors.
+
+\begin{theorem}[Unconditional Five-Group Prime-Power Family Theorem]
+\label{thm:five-group-prime-power}
+Let $Q \in \{A_5,$ $\SL(2, 5),$ $\PSL(2, 7),$ $\SL(2, 7),$ $A_6\}$ and let $p^k$ be any odd prime power ($p \ge 3$ prime, $k \ge 1$). Then every connected undirected Cayley graph on $Q \times \Z_{p^k}$ has a Hamiltonian cycle.
+\end{theorem}
+
+\begin{proof}
+Let $S = S^{-1} \subseteq (Q \times \Z_{p^k}) \setminus \{(1, 0)\}$ generate $Q \times \Z_{p^k}$, and let $S_{\mathrm{unit}} := \{s \in S : p \nmid \pi_Z(s)\} \neq \emptyset$. Choose an MSGS $\bar{S}_0 \subseteq \pi_Q(S) \setminus \{1\}$ of $Q$. By our machine-verified certificates in Table~\ref{tab:lifting5} (preserved under $\Aut(Q)$, which acts on $\Z^r$ by signed permutation matrices in $\GL_r(\Z)$ preserving SNF invariant factors), $\Cay(Q, \bar{S}_0)$ is \emph{Hamiltonian-connected} across all $419/419$ orbits. By \texttt{theorem5\_1\_cases\_complete} (Lean~4), at least one of four mutually exhaustive cases holds:
+
+\begin{enumerate}
+  \item \textbf{Case~1 (Unit Fiber Generator):} There exists $z = (1, \alpha) \in S_{\mathrm{unit}}$. Then $\langle z \rangle = \{1\} \times \Z_{p^k}$ has order $p^k \ge 3$, and Lemma~\ref{lem:2factor-splice} yields a Hamiltonian cycle.
+  \item \textbf{Case~2a (Redundant Unit Generator Outside $\bar{S}_0$):} Not Case~1, and every lift of $\bar{S}_0$ in $S$ has $\pi_Z \equiv 0 \pmod p$. Pick $s^* = (\bar{s}^*, \alpha^*) \in S_{\mathrm{unit}}$ (so $\bar{s}^* \notin \{1\} \cup \bar{S}_0$). By Hamiltonian-connectedness of $\Cay(Q, \bar{S}_0)$, pick a Hamiltonian path $P : 1 \to (\bar{s}^*)^{-1}$ and close it with $\bar{s}^*$; the resulting cycle $\bar{C}$ has lifted voltage $v(\bar{C}) \equiv \alpha^* \not\equiv 0 \pmod p$, so $\gcd(v(\bar{C}), p^k) = 1$, and Lemma~\ref{lem:voltage-lift} lifts $\bar{C}$.
+  \item \textbf{Case~2b (Non-Injective Lift mod $p$ on $\bar{S}_0$):} Not Cases~1 or~2a, and some $\bar{s} \in \bar{S}_0$ admits two lifts $s_1 = (\bar{s}, \alpha_1), s_2 = (\bar{s}, \alpha_2) \in S$ with $\alpha_1 \not\equiv \alpha_2 \pmod p$. Pick a Hamiltonian path $P : 1 \to \bar{s}^{-1}$ in $\Cay(Q, \bar{S}_0)$ with partial lifted voltage $v_0$; closing with $s_1$ or $s_2$ produces incongruent net voltages $v_0 + \alpha_1 \not\equiv v_0 + \alpha_2 \pmod p$, so at least one is coprime to $p^k$, and Lemma~\ref{lem:voltage-lift} applies.
+  \item \textbf{Case~3 (Injective Lift mod $p$ on $\bar{S}_0$ with Non-Involution Unit Weight):} Not Cases~1, 2a, or~2b. Since $p$ is odd, every involution $\bar{t} \in \bar{S}_0$ lifts with $\alpha(\bar{t}) \equiv -\alpha(\bar{t}) \pmod p \implies p \mid \alpha(\bar{t})$, and at least one non-involution lifts with $\alpha_i \not\equiv 0 \pmod p$, forcing $r \ge 1$ and $\vec{\alpha} \in \F_p^r \setminus \{\vec{0}\}$.
+  \begin{itemize}
+    \item \emph{Subcase~3a ($\odd(d_r(\bar{S}_0)) = 1$, covering all $399/399$ orbits of $\SL(2,5), \PSL(2,7), \SL(2,7), A_6$ and $16/20$ orbits of $A_5$):} Since $p$ is odd, $p \nmid d_r(\bar{S}_0)$, so by \texttt{theorem5\_1\_snf\_full\_rank\_mod\_p} (Lean~4) there exists a certified cycle $\bar{C}_j$ with $v(\bar{C}_j) \equiv w(\bar{C}_j) \cdot \vec{\alpha} \not\equiv 0 \pmod p$. Lemma~\ref{lem:voltage-lift} lifts $\bar{C}_j$ to a Hamiltonian cycle of $Q \times \Z_{p^k}$.
+    \item \emph{Subcase~3b (The $4$ Maschke--Stokes obstructed orbits of $A_5$: Orbits \#12, \#11, \#10, \#17):} Choosing one symmetric lift $(s_i, \pm\alpha_i)$ per non-involution pair and $(t_a, \pm\beta_a)$ ($p \mid \beta_a$) per involution yields $S_0 \subseteq S$. As proved in Section~\ref{sec:a5-splice-certs}, the six symbolic certificates in Table~\ref{tab:a5-splice} discharge every obstructed prime $p \ge 3$ and every $k \ge 1$ via Lemmas~\ref{lem:zero-voltage-merge} and~\ref{lem:mod3-merge}.
+  \end{itemize}
+\end{enumerate}
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Master lifting certificate summary across all five smallest finite perfect groups (\texttt{theory/lifting\_certs/} and \texttt{theory/a5\_splice\_certs.json}).}
+\label{tab:lifting5}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrc@{}}
+\toprule
+Perfect Group $Q$ & $|Q|$ & Orbits & Total MSGS & HC Paths & Wind.\ Cyc. & $\odd(d_r)=1$ & Unconditional Coverage \\
+\midrule
+$A_5 \cong \PSL(2,5)$ & 60 & 20 & 1,095 & 577 & 32 & 16 / 20 & $+4/4$ Merge: all odd prime powers $p^k$ \\
+$\SL(2,5)$ & 120 & 45 & 2,380 & 2,455 & 157 & 45 / 45 & All odd prime powers $p^k$ \\
+$\PSL(2,7)$ & 168 & 48 & 7,714 & 3,969 & 118 & 48 / 48 & All odd prime powers $p^k$ \\
+$\SL(2,7)$ & 336 & 150 & 27,468 & 27,767 & 539 & 150 / 150 & All odd prime powers $p^k$ \\
+$A_6 \cong \PSL(2,9)$ & 360 & 156 & 123,510 & 31,764 & 390 & 156 / 156 & All odd prime powers $p^k$ \\
+\midrule
+\textbf{Total ($5$ groups)} & & \textbf{419} & \textbf{162,167} & \textbf{66,532} & \textbf{1,236} & \textbf{415 / 419} & \textbf{419 / 419 (all odd prime powers $p^k$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Maschke-Planar Stokes Duality on $A_5$}
+
+\begin{theorem}[Maschke-Planar Stokes Obstruction on $A_5$]
+\label{thm:stokes}
+By Maschke's classification~\cite{Maschke1896}, $A_5$ is the unique finite non-solvable perfect group admitting planar Cayley graphs. On the three planar $2$-generator Cayley graphs of $A_5$, discrete Stokes' Theorem and Euler's formula on $S^2$ force exact single-cycle winding obstructions for every Hamiltonian cycle $\bar{C}$:
+\begin{enumerate}
+  \item \textbf{Orbit \#12 (Truncated Dodecahedron, $|a|=3, |t|=2, |at|=5$):} $w(\bar{C}) = 0$ identically (obstructing all primes $p$).
+  \item \textbf{Orbit \#11 (Truncated Icosahedron, $|a|=5, |t|=2, |at|=3$):} $w(\bar{C}) = \frac{29(P - 6)}{4} \in \{-29, 0, +29\}$, where $P \in \{2, 6, 10\}$ is the number of enclosed pentagons (obstructing $p = 29$).
+  \item \textbf{Orbit \#17 (Planar $4$-Regular $(3,5,2)$-Graph, $|a|=5, |b|=3, |ab^{-1}|=2$):} $4 w_1(\bar{C}) + w_2(\bar{C}) = 29(P - 6) \equiv 0 \pmod{29}$, where $P$ is the number of enclosed $a$-pentagons (obstructing $p = 29$ along $\vec{\alpha} \propto (4, 1)$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In each planar embedding on $S^2$, a Hamiltonian cycle $\bar{C}$ encloses a topological disk whose face count $F_{\mathrm{in}}$ and internal chord count $e_{\mathrm{int}}$ satisfy $e_{\mathrm{int}} = F_{\mathrm{in}} - 1$, so the sum of enclosed face boundary lengths equals $60 + 2(F_{\mathrm{in}} - 1)$.
+\begin{enumerate}
+  \item Contracting the $20$ $a$-triangles gives the dodecahedron ($20$ vertices, $12$ pentagons); $5 F_{\mathrm{in}} = 20 + 2(F_{\mathrm{in}} - 1) \implies F_{\mathrm{in}} = 6$, forcing $5$ internal and $5$ external chords ($10$ left turns and $10$ right turns), so $w(\bar{C}) = 10(+2) + 10(-2) = 0$.
+  \item With $P$ enclosed pentagons ($+5$ winding) and $H$ enclosed hexagons ($-3$ winding), $5P + 6H = 60 + 2(P + H - 1) \implies 3P + 4H = 58$, whose sole solutions in $[0, 12] \times [0, 20]$ are $(P, H) \in \{(2, 13), (6, 10), (10, 7)\}$. Discrete Stokes' Theorem gives $w(\bar{C}) = 5P - 3H = \frac{29(P - 6)}{4} \in \{-29, 0, +29\}$.
+  \item With $P$ pentagons ($a^5 = 1$, winding $(5, 0)$), $T$ triangles ($b^3 = 1$, winding $(0, -3)$), and $Q$ $4$-gons ($(ab^{-1})^2 = 1$, winding $(-2, 2)$), Euler gives $5P + 3T + 4Q = 60 + 2(P + T + Q - 1) \implies 3P + T + 2Q = 58$. By discrete Stokes' Theorem, $w_1 = 5P - 2Q$ and $w_2 = 2Q - 3T$ (up to global orientation), so
+  \[
+    4 w_1(\bar{C}) + w_2(\bar{C}) = 20P - 6Q - 3T = 29P - 3(3P + T + 2Q) = 29P - 174 = 29(P - 6) \equiv 0 \pmod{29}.
+  \]
+\end{enumerate}
+\end{proof}
+
+\begin{remark}[Orbit \#10 --- Genus-$4$ Companion]
+The fourth obstructed orbit of $A_5$ is Orbit~\#10 ($|a|=5, |t|=2, |at|=5$, genus $4$, obtained by replacing $a \mapsto a^2$ in Orbit~\#11). Its certified SNF is $[19]$, and across $2{,}996$ randomized Hamiltonian cycles sampled, $w(\bar{C}) \in \{-19, 0, +19\}$; we record this as an empirical observation rather than a proved genus-$4$ theorem, while resolving $p = 19$ (and all odd primes) unconditionally below.
+\end{remark}
+
+\subsection{Complete Resolution of All Four Obstructed $A_5$ Orbits}
+\label{sec:a5-splice-certs}
+
+\begin{table}[htbp]
+\centering
+\caption{Six symbolic $\Z[\vec{\alpha}, \beta]$-exact Zero-Voltage $2$-Factor Merge certificates (\texttt{theory/a5\_splice\_certs.json}) eliminating all single-cycle obstructions on $A_5 \times \Z_{p^k}$ for every odd prime power $p^k$.}
+\label{tab:a5-splice}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllccc@{}}
+\toprule
+Cert ID & $A_5$ Orbit & Obstruction & Spanning $2$-Factor $\mathcal{F}$ & $w(D_j)$ & Bad Odd $p$ & Merge $K$ ($\max m_j$) \\
+\midrule
+\texttt{orbit12\_p\_ge\_5} & \#12 (Tr.\ Dodec.) & All odd $p$ & $20$ $a$-triangles & All $+3$ & $\{3\}$ & $20$-way ($m_j = 1$) \\
+\texttt{orbit12\_p\_eq\_3} & \#12 (Tr.\ Dodec.) & $p = 3$ ($3^k$) & $60$ lifted $a$-tri.\ (Lem.~\ref{lem:mod3-merge}) & $\gcd(3\alpha, 3^k)=3$ & $\emptyset$ at $3$ & $60$-way ($m_j = 1$) \\
+\texttt{orbit11\_p29\_and\_p\_ne\_5} & \#11 (Tr.\ Icos.) & $p = 29$ & $12$ $a$-pentagons & All $+5$ & $\{5\}$ & $16$-way ($m_j \le 2$) \\
+\texttt{orbit10\_all\_odd\_primes} & \#10 (Genus-$4$) & $p = 19$ & $6$ mixed $10$-cycles & $\pm 2$ & $\emptyset$ & $6$-way ($m_j = 1$) \\
+\texttt{orbit17\_12\_pentagons} & \#17 (Planar $(3,5,2)$) & $p = 29$, $(4,1)$ & $12$ $a$-pentagons & All $(5, 0)$ & $29 \nmid 20$ & $12$-way ($m_j = 1$) \\
+\texttt{orbit17\_20\_triangles} & \#17 (alternative) & $p = 29$, $(4,1)$ & $20$ $b$-triangles & All $(0, 3)$ & $29 \nmid 3$ & $20$-way ($m_j = 1$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:a5-splice} closes every single obstructed prime on $A_5$ with zero overlap in excluded primes:
+\begin{itemize}
+  \item \textbf{Orbit \#12:} By a striking Stokes--Euler duality, the same dodecahedron Hamiltonian cycle forcing $w(\bar{C}) = 0$ yields a $20$-way zero-voltage merge on the $20$ $a$-triangles ($w = +3$), covering all odd $p \ge 5$ (all $k \ge 1, \beta \in p\Z_{p^k}$) via Lemma~\ref{lem:zero-voltage-merge}. At $p = 3$, $\gcd(3\alpha, 3^k) = 3$ is constant for all $k \ge 1$, and \texttt{orbit12\_p\_eq\_3} gives an explicit $60$-way zero-voltage merge hitting all $60$ components $\{0..19\} \times \Z_3$ once each, covering $p = 3$ for all $k \ge 1$ via Lemma~\ref{lem:mod3-merge}. Uncovered odd primes: $\emptyset$.
+  \item \textbf{Orbit \#11:} Single-cycle lifting (SNF $[29]$) covers all $p \neq 29$, while \texttt{orbit11\_p29\_and\_p\_ne\_5} merges the $12$ $a$-pentagons ($w = +5$, $29 \notin \{5\}$) via a $16$-way zero-voltage cycle with multiplicities $(2,1,1,2,1,1,1,2,1,1,1,2) \in \{1, 2\}^{12}$ (Lemma~\ref{lem:zero-voltage-merge}). Uncovered odd primes: $\{29\} \cap \{5\} = \emptyset$.
+  \item \textbf{Orbit \#10:} Single-cycle lifting (SNF $[19]$) covers all $p \neq 19$, while \texttt{orbit10\_all\_odd\_primes} uses $6$ mixed $10$-cycles of windings $+2, +2, -2, -2, -2, -2$ (all powers of $2$, bad odd primes $= \emptyset$) merged by a $6$-way zero-voltage cycle. Uncovered odd primes: $\emptyset$.
+  \item \textbf{Orbit \#17:} Single-cycle lifting (SNF $[1, 58]$) covers all $p \neq 29$ and all $\vec{\alpha} \centernot\propto (4, 1) \pmod{29}$; along $\vec{\alpha} \equiv c(4, 1) \pmod{29}$, the $12$ $a$-pentagons have voltage $(5, 0) \cdot c(4, 1) = 20c \not\equiv 0 \pmod{29}$ and merge via a $12$-way zero-voltage cycle (independently confirmed by $20$ $b$-triangles with voltage $3c \not\equiv 0 \pmod{29}$). Uncovered directions: $\emptyset$.
+\end{itemize}
+Concrete end-to-end materialization (\texttt{theory/a5\_multicycle\_splice.js}, independently re-verified in Python by \texttt{audit/run\_all\_referee\_checks.py}) verified $23/23$ explicit Hamiltonian cycles across $p^k \in \{3,\allowbreak 5,\allowbreak 7,\allowbreak 9,\allowbreak 11,\allowbreak 19,\allowbreak 25,\allowbreak 27,\allowbreak 29,\allowbreak 361,\allowbreak 841\}$ with non-zero involution lifts $\beta \in p\Z_{p^k}$, up to $|A_5 \times \Z_{841}| = 50{,}460$.
+
+\subsection{Structural Boundaries and Open Problems}
+
+To maintain strict mathematical precision, we record three boundaries outside Main Theorem~II:
+\begin{enumerate}
+  \item \textbf{The prime $p = 2$ ($Q \times \Z_{2^k}$):} Whenever $\bar{S}_0$ has no involutions (e.g., all $195$ orbits of $\SL(2, 5)$ and $\SL(2, 7)$, where $-I \in \Phi(Q)$), parity of $|Q|$ forces $2 \mid d_r(\bar{S}_0)$, creating a $1$-dimensional kernel $\vec{\alpha} \equiv (1, \dots, 1) \pmod 2$ under single-cycle lifting. (Note that $A_5 \times C_2$, $\SL(2, 5) \times C_2$, $\PSL(2, 7) \times C_2$, and $A_5 \times C_4$ are exhaustively verified in Table~\ref{tab:baseline30}.)
+  \item \textbf{Composite odd orders $n = p_1 p_2$:} Separate cycles with $v(\bar{C}_1) \not\equiv 0 \pmod{p_1}$ and $v(\bar{C}_2) \not\equiv 0 \pmod{p_2}$ do not automatically yield a \emph{single} cycle with $\gcd(v(\bar{C}), p_1 p_2) = 1$; thus Main Theorem~II is stated strictly for odd prime powers $p^k$.
+  \item \textbf{Non-split central extensions ($3^k . A_6$):} Since $|M(A_6)| = 6$ is divisible by $3$, non-split central extensions $3^k . A_6$ exist and introduce an affine $2$-cocycle offset $c_2(\bar{C})$ in lifted cycle voltages. By contrast, $|M(\SL(2, 5))| = |M(\SL(2, 7))| = 1$ and $|M(A_5)| = |M(\PSL(2, 7))| = 2$, so every central extension of $Q \in \{A_5,\allowbreak \SL(2, 5),\allowbreak \PSL(2, 7),\allowbreak \SL(2, 7)\}$ by $\Z_{p^k}$ ($p$ odd) splits automatically.
+\end{enumerate}
+
+% ============================================================================
+\section{Lean~4 Formalization and Reproducibility}
+% ============================================================================
+
+To guarantee zero algebraic, modular, or indexing errors in our core lifting machinery, we formalized every foundational reduction, voltage-lifting, $2$-factor splicing, SNF full-rank, and cocycle-closure theorem in standalone \textbf{Lean~4.33.1} core (\texttt{Init} only: zero Mathlib imports, zero \texttt{sorry}, zero custom \texttt{axiom}, $2{,}158$ lines, $72$ proved theorems) in \texttt{lean/LovaszLifting.lean}. Table~\ref{tab:lean} lists the $15$ main formalized results.
+
+\begin{table}[htbp]
+\centering
+\caption{Main theorems formally proved in standalone Lean~4.33.1 (\texttt{lean/LovaszLifting.lean}, zero \texttt{import}, zero \texttt{sorry}, zero custom \texttt{axiom}).}
+\label{tab:lean}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ll@{}}
+\toprule
+Lean~4 Theorem Identifier & Formalized Mathematical Result \\
+\midrule
+\texttt{theorem1a\_spanning\_subgraph\_mono} & Lemma~\ref{lem:msgs-aut}: Spanning subgraph monotonicity of Hamiltonicity \\
+\texttt{theorem1b\_aut\_invariant} & Lemma~\ref{lem:msgs-aut}: $\Aut(G)$-orbit invariance of Hamiltonicity \\
+\texttt{theorem2\_factor\_group\_voltage\_lift} & Lemma~\ref{lem:voltage-lift}: Factor-group cyclic voltage lifting on $Q \times \Z_m$ \\
+\texttt{theorem3\_coset\_lifting\_concat} & Theorem~\ref{thm:weakened-borel} core: $m$-coset Hamiltonian path concatenation \\
+\texttt{lemma3a\_bridge\_avoidance} & Closing bridge avoidance for $2$-transitive bridge size $k \ge 3$ \\
+\texttt{lemma3b\_bipartite\_parity\_closure} & Theorem~\ref{thm:weakened-borel}(2) core: Even-$m$ trivial-cocycle parity closure \\
+\texttt{lemma2\_7\_two\_factor\_splice} & Lemma~\ref{lem:2factor-splice}: Closed-form Hamiltonian cycle on twisted $C_m \square P_q$ \\
+\texttt{theorem4a\_zero\_voltage\_closure} & Lemma~\ref{lem:zero-voltage-merge}: Exact zero-voltage alternating height closure mod $m_Z$ \\
+\texttt{theorem4b\_var\_cycle\_concat} & Lemmas~\ref{lem:zero-voltage-merge}--\ref{lem:mod3-merge}: Variable-length $s$-cycle concatenation \\
+\texttt{lemma4c\_circle\_two\_cut\_order} & Lemma~\ref{lem:zero-voltage-merge}: Circle $2$-cut topological arc-partition invariance \\
+\texttt{theorem5\_1\_snf\_full\_rank\_mod\_p} & Theorem~\ref{thm:five-group-prime-power}: Integer SNF unimodularity $\implies$ full column rank mod $p$ \\
+\texttt{theorem5\_1\_cases\_complete} & Theorem~\ref{thm:five-group-prime-power}: Exhaustiveness of Cases~1, 2a, 2b, 3 + odd involution zero-lift \\
+\texttt{theorem4\_3a\_bridge\_cocycle\_identity} & Theorem~\ref{thm:cocycle}(1): Abstract ring determinant $\gamma(a')^{-1} = -ra$ \& cocycle law \\
+\texttt{theorem4\_3b\_boustrophedon\_cocycle\_trivial} & Theorem~\ref{thm:cocycle}(3): Even-$2t$ boustrophedon cocycle XOR vanishes \\
+\texttt{theorem4\_3c\_bipartite\_boustrophedon\_closure} & End-to-end discharge of \texttt{lemma3b\_bipartite\_parity\_closure} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Reproducibility and verification suite.}
+Every computational claim in this paper is independently reproducible via a single Python~3 standard-library entry point, \texttt{audit/run\_all\_referee\_checks.py}, which executes:
+(1) a boundary regression test of \texttt{src/enum.js} for $r \in \{0, 1, 30, 31, 32, 33, 63, 64\}$;
+(2) full cross-language re-verification of all $30$ baseline certificates ($10{,}113$ orbits, $1{,}973{,}115$ MSGS);
+(3) full re-verification of all $5$ perfect-group lifting certificates ($419$ orbits, $66{,}532$ paths, $1{,}236$ cycles, exact BigInt SNF);
+(4) zero-shared-code symbolic and concrete re-verification of all $6$ multi-cycle $A_5$ zero-voltage merge certificates ($p^k \in \{3,\allowbreak 5,\allowbreak 7,\allowbreak 9,\allowbreak 11,\allowbreak 19,\allowbreak 25,\allowbreak 27,\allowbreak 29,\allowbreak 361,\allowbreak 841\}$, up to $|A_5 \times \Z_{841}| = 50{,}460$ with non-zero involution shifts);
+(5) full Borel fiber integrity ($62/62$ orbits, $22{,}940$ MSGS, $6{,}909$ paths, $2{,}299$ deterministic paths, plus independent Python re-enumeration of $B_{17}, B_{19}, B_{16}, B_{25}$) alongside Bridge Parity Cocycle and Stokes audits; and
+(6) static and compiler verification of \texttt{lean/LovaszLifting.lean}.
+
+\section*{Acknowledgments}
+AI coding assistants were used to assist in developing exploratory computational search scripts, drafting proofs, and writing the Lean~4 formalization. All mathematical proofs and computational certificates presented in this manuscript have been independently verified by zero-shared-code validation scripts and the Lean~4 kernel, and the authors take full responsibility for the entire content of the paper.
+
+% ============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{AlspachLockeWitte1990}
+B.~Alspach, S.~C.~Locke, and D.~Witte,
+\emph{The Hamilton spaces of Cayley graphs on abelian groups},
+Discrete Math.\ \textbf{82} (1990), 113--126.
+
+\bibitem{Cauchy1813}
+A.-L.~Cauchy,
+\emph{Recherches sur les nombres},
+J.\ \'Ecole Polytech.\ \textbf{9} (1813), 99--116.
+
+\bibitem{ChenQuimpo1981}
+C.~C.~Chen and N.~F.~Quimpo,
+\emph{On strongly hamiltonian abelian group graphs},
+in: Combinatorial Mathematics VIII, Lecture Notes in Math.\ \textbf{884}, Springer, Berlin, 1981, pp.~23--34.
+
+\bibitem{Davenport1935}
+H.~Davenport,
+\emph{On the addition of residue classes},
+J.\ London Math.\ Soc.\ \textbf{10} (1935), 30--32.
+
+\bibitem{DiasDaSilvaHamidoune1994}
+J.~A.~Dias da Silva and Y.~O.~Hamidoune,
+\emph{Cyclic spaces for Grassmann derivatives and additive theory},
+Bull.\ London Math.\ Soc.\ \textbf{26} (1994), 140--146.
+
+\bibitem{GloverMarusic2007}
+H.~H.~Glover and D.~Maru\v{s}i\v{c},
+\emph{Hamiltonicity of cubic Cayley graphs},
+J.\ Eur.\ Math.\ Soc.\ (JEMS) \textbf{9} (2007), no.~4, 775--787.
+
+\bibitem{HolsztynskiStrube1978}
+W.~Holszty\'nski and R.~F.~E.~Strube,
+\emph{Paths and circuits in finite groups},
+Discrete Math.\ \textbf{22} (1978), 263--272.
+
+\bibitem{KutnarMarusic2009}
+K.~Kutnar and D.~Maru\v{s}i\v{c},
+\emph{Hamilton cycles and paths in vertex-transitive graphs---Current directions},
+Discrete Math.\ \textbf{309} (2009), no.~17, 5491--5500.
+
+\bibitem{KMMMS2012}
+K.~Kutnar, D.~Maru\v{s}i\v{c}, D.~Witte Morris, J.~Morris, and P.~\v{S}parl,
+\emph{Hamiltonian cycles in Cayley graphs whose order has few prime factors},
+Ars Math.\ Contemp.\ \textbf{5} (2012), 27--71.
+
+\bibitem{Lovasz1970}
+L.~Lov\'asz,
+Problem~11, in: \emph{Combinatorial Structures and Their Applications} (R.~Guy, H.~Hanani, N.~Sauer, and J.~Sch\"onheim, eds.),
+Gordon and Breach, New York, 1970, p.~497.
+
+\bibitem{Maschke1896}
+H.~Maschke,
+\emph{The representation of finite groups, especially of the rotation groups of the regular bodies of three- and four-dimensional space, by Cayley's color diagrams},
+Amer.\ J.\ Math.\ \textbf{18} (1896), 156--194.
+
+\bibitem{Vosper1956}
+A.~G.~Vosper,
+\emph{The critical pairs of subsets of a group of prime order},
+J.\ London Math.\ Soc.\ \textbf{31} (1956), 200--205.
+
+\bibitem{Witte1986}
+D.~Witte,
+\emph{Cayley digraphs of prime-power order are hamiltonian},
+J.\ Combin.\ Theory Ser.\ B \textbf{40} (1986), 107--112.
+
+\bibitem{WitteMorris2016}
+D.~Witte Morris,
+\emph{Infinitely many nonsolvable groups whose Cayley graphs are hamiltonian},
+J.\ Algebra Comb.\ Discrete Struct.\ Appl.\ \textbf{3} (2016), no.~1, 13--30.
+
+\bibitem{WitteMorrisWilk2020}
+D.~Witte Morris and K.~Wilk,
+\emph{Cayley graphs of order $kp$ are hamiltonian for $k < 48$},
+Art Discrete Appl.\ Math.\ \textbf{3} (2020), no.~2, \#P2.02.
+
+\end{thebibliography}
+
+\end{document}

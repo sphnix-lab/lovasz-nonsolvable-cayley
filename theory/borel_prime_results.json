@@ -1,0 +1,1918 @@
+{
+  "primeResults": [
+    {
+      "q": 7,
+      "p": 7,
+      "f": 1,
+      "k": 3,
+      "groupName": "B_7",
+      "order": 21,
+      "autOrder": 42,
+      "numOrbits": 2,
+      "totalMSGS": "42",
+      "caseSplit": {
+        "Case_I": 1,
+        "Subcase_IIa": 1,
+        "Subcase_IIb": 0
+      },
+      "nonBipOrbits": 2,
+      "nonBipHC": 2,
+      "bipOrbits": 0,
+      "bipHL": 0,
+      "totalVerifiedPaths": 22,
+      "allPass": true,
+      "elapsedMs": 205,
+      "orbits": [
+        {
+          "oid": 0,
+          "caseType": "Subcase_IIa",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            3,
+            3
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            2
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 11,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 1,
+          "caseType": "Case_I",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            7,
+            3
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            2
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 11,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": {
+            "fullCosetsCount": 2,
+            "needCosets": 2,
+            "satisfiesLemma21": true,
+            "totalPathsVerified": 14
+          }
+        }
+      ]
+    },
+    {
+      "q": 11,
+      "p": 11,
+      "f": 1,
+      "k": 5,
+      "groupName": "B_11",
+      "order": 55,
+      "autOrder": 110,
+      "numOrbits": 5,
+      "totalMSGS": "330",
+      "caseSplit": {
+        "Case_I": 2,
+        "Subcase_IIa": 2,
+        "Subcase_IIb": 1
+      },
+      "nonBipOrbits": 5,
+      "nonBipHC": 5,
+      "bipOrbits": 0,
+      "bipHL": 0,
+      "totalVerifiedPaths": 170,
+      "allPass": true,
+      "elapsedMs": 283,
+      "orbits": [
+        {
+          "oid": 0,
+          "caseType": "Subcase_IIa",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            5,
+            5
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            4
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 29,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 1,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            5,
+            5
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 54,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 2,
+          "caseType": "Case_I",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            11,
+            5
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            4
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 29,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": {
+            "fullCosetsCount": 4,
+            "needCosets": 3,
+            "satisfiesLemma21": true,
+            "totalPathsVerified": 44
+          }
+        },
+        {
+          "oid": 3,
+          "caseType": "Subcase_IIa",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            5,
+            5
+          ],
+          "isBip": false,
+          "sBar": [
+            2,
+            3
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 29,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 4,
+          "caseType": "Case_I",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            11,
+            5
+          ],
+          "isBip": false,
+          "sBar": [
+            2,
+            3
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 29,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": {
+            "fullCosetsCount": 4,
+            "needCosets": 3,
+            "satisfiesLemma21": true,
+            "totalPathsVerified": 44
+          }
+        }
+      ]
+    },
+    {
+      "q": 13,
+      "p": 13,
+      "f": 1,
+      "k": 6,
+      "groupName": "B_13",
+      "order": 78,
+      "autOrder": 156,
+      "numOrbits": 6,
+      "totalMSGS": "702",
+      "caseSplit": {
+        "Case_I": 2,
+        "Subcase_IIa": 1,
+        "Subcase_IIb": 3
+      },
+      "nonBipOrbits": 4,
+      "nonBipHC": 4,
+      "bipOrbits": 2,
+      "bipHL": 2,
+      "totalVerifiedPaths": 296,
+      "allPass": true,
+      "elapsedMs": 308,
+      "orbits": [
+        {
+          "oid": 0,
+          "caseType": "Subcase_IIa",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            6,
+            6
+          ],
+          "isBip": true,
+          "sBar": [
+            1,
+            5
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 21,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 1,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            6,
+            3
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 77,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 2,
+          "caseType": "Subcase_IIb",
+          "degree": 3,
+          "rank": 2,
+          "pairOrders": [
+            6,
+            2
+          ],
+          "isBip": true,
+          "sBar": [
+            1,
+            3,
+            5
+          ],
+          "sBarDeg": 3,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 39,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 3,
+          "caseType": "Case_I",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            13,
+            6
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            5
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 41,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": {
+            "fullCosetsCount": 5,
+            "needCosets": 4,
+            "satisfiesLemma21": true,
+            "totalPathsVerified": 65
+          }
+        },
+        {
+          "oid": 4,
+          "caseType": "Case_I",
+          "degree": 5,
+          "rank": 3,
+          "pairOrders": [
+            13,
+            3,
+            2
+          ],
+          "isBip": false,
+          "sBar": [
+            2,
+            3,
+            4
+          ],
+          "sBarDeg": 3,
+          "hasCkGen": false,
+          "stabOrder": 2,
+          "stabTargetOrbits": 41,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": {
+            "fullCosetsCount": 5,
+            "needCosets": 4,
+            "satisfiesLemma21": true,
+            "totalPathsVerified": 65
+          }
+        },
+        {
+          "oid": 5,
+          "caseType": "Subcase_IIb",
+          "degree": 3,
+          "rank": 2,
+          "pairOrders": [
+            3,
+            2
+          ],
+          "isBip": false,
+          "sBar": [
+            2,
+            3,
+            4
+          ],
+          "sBarDeg": 3,
+          "hasCkGen": false,
+          "stabOrder": 1,
+          "stabTargetOrbits": 77,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        }
+      ]
+    },
+    {
+      "q": 17,
+      "p": 17,
+      "f": 1,
+      "k": 8,
+      "groupName": "B_17",
+      "order": 136,
+      "autOrder": 272,
+      "numOrbits": 9,
+      "totalMSGS": "1904",
+      "caseSplit": {
+        "Case_I": 2,
+        "Subcase_IIa": 2,
+        "Subcase_IIb": 5
+      },
+      "nonBipOrbits": 6,
+      "nonBipHC": 6,
+      "bipOrbits": 3,
+      "bipHL": 3,
+      "totalVerifiedPaths": 822,
+      "allPass": true,
+      "elapsedMs": 1393,
+      "orbits": [
+        {
+          "oid": 0,
+          "caseType": "Subcase_IIa",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            8,
+            8
+          ],
+          "isBip": true,
+          "sBar": [
+            1,
+            7
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 36,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 1,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            8,
+            4
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            2,
+            6,
+            7
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 135,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 2,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            8,
+            8
+          ],
+          "isBip": true,
+          "sBar": [
+            1,
+            3,
+            5,
+            7
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 68,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 3,
+          "caseType": "Subcase_IIb",
+          "degree": 3,
+          "rank": 2,
+          "pairOrders": [
+            8,
+            2
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            4,
+            7
+          ],
+          "sBarDeg": 3,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 135,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 4,
+          "caseType": "Case_I",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            17,
+            8
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            7
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 71,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": {
+            "fullCosetsCount": 7,
+            "needCosets": 5,
+            "satisfiesLemma21": true,
+            "totalPathsVerified": 119
+          }
+        },
+        {
+          "oid": 5,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            8,
+            4
+          ],
+          "isBip": false,
+          "sBar": [
+            2,
+            3,
+            5,
+            6
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 135,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 6,
+          "caseType": "Subcase_IIa",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            8,
+            8
+          ],
+          "isBip": true,
+          "sBar": [
+            3,
+            5
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 36,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 7,
+          "caseType": "Subcase_IIb",
+          "degree": 3,
+          "rank": 2,
+          "pairOrders": [
+            8,
+            2
+          ],
+          "isBip": false,
+          "sBar": [
+            3,
+            4,
+            5
+          ],
+          "sBarDeg": 3,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 135,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 8,
+          "caseType": "Case_I",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            17,
+            8
+          ],
+          "isBip": false,
+          "sBar": [
+            3,
+            5
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 71,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": {
+            "fullCosetsCount": 7,
+            "needCosets": 5,
+            "satisfiesLemma21": true,
+            "totalPathsVerified": 119
+          }
+        }
+      ]
+    },
+    {
+      "q": 19,
+      "p": 19,
+      "f": 1,
+      "k": 9,
+      "groupName": "B_19",
+      "order": 171,
+      "autOrder": 342,
+      "numOrbits": 12,
+      "totalMSGS": "3078",
+      "caseSplit": {
+        "Case_I": 3,
+        "Subcase_IIa": 3,
+        "Subcase_IIb": 6
+      },
+      "nonBipOrbits": 12,
+      "nonBipHC": 12,
+      "bipOrbits": 0,
+      "bipHL": 0,
+      "totalVerifiedPaths": 1554,
+      "allPass": true,
+      "elapsedMs": 557,
+      "orbits": [
+        {
+          "oid": 0,
+          "caseType": "Subcase_IIa",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            9,
+            9
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            8
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 89,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 1,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            9,
+            9
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            2,
+            7,
+            8
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 170,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 2,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            9,
+            3
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            3,
+            6,
+            8
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 170,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 3,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            9,
+            9
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            4,
+            5,
+            8
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 170,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 4,
+          "caseType": "Case_I",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            19,
+            9
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            8
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 89,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": {
+            "fullCosetsCount": 8,
+            "needCosets": 5,
+            "satisfiesLemma21": true,
+            "totalPathsVerified": 152
+          }
+        },
+        {
+          "oid": 5,
+          "caseType": "Subcase_IIa",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            9,
+            9
+          ],
+          "isBip": false,
+          "sBar": [
+            2,
+            7
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 89,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 6,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            9,
+            3
+          ],
+          "isBip": false,
+          "sBar": [
+            2,
+            3,
+            6,
+            7
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 170,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 7,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            9,
+            9
+          ],
+          "isBip": false,
+          "sBar": [
+            2,
+            4,
+            5,
+            7
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 170,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 8,
+          "caseType": "Case_I",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            19,
+            9
+          ],
+          "isBip": false,
+          "sBar": [
+            2,
+            7
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 89,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": {
+            "fullCosetsCount": 8,
+            "needCosets": 5,
+            "satisfiesLemma21": true,
+            "totalPathsVerified": 152
+          }
+        },
+        {
+          "oid": 9,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            9,
+            3
+          ],
+          "isBip": false,
+          "sBar": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 170,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 10,
+          "caseType": "Subcase_IIa",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            9,
+            9
+          ],
+          "isBip": false,
+          "sBar": [
+            4,
+            5
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 89,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 11,
+          "caseType": "Case_I",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            19,
+            9
+          ],
+          "isBip": false,
+          "sBar": [
+            4,
+            5
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 89,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": {
+            "fullCosetsCount": 8,
+            "needCosets": 5,
+            "satisfiesLemma21": true,
+            "totalPathsVerified": 152
+          }
+        }
+      ]
+    }
+  ],
+  "primePowerResults": [
+    {
+      "q": 8,
+      "p": 2,
+      "f": 3,
+      "k": 7,
+      "groupName": "B_8",
+      "order": 56,
+      "autOrder": 168,
+      "numOrbits": 3,
+      "totalMSGS": "420",
+      "caseSplit": {
+        "Case_I": 1,
+        "Subcase_IIa": 1,
+        "Subcase_IIb": 1
+      },
+      "nonBipOrbits": 3,
+      "nonBipHC": 3,
+      "bipOrbits": 0,
+      "bipHL": 0,
+      "totalVerifiedPaths": 141,
+      "allPass": true,
+      "elapsedMs": 11,
+      "orbits": [
+        {
+          "oid": 0,
+          "caseType": "Subcase_IIa",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            7,
+            7
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            6
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 31,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 1,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            7,
+            7
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            2,
+            5,
+            6
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 55,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 2,
+          "caseType": "Case_I",
+          "degree": 3,
+          "rank": 2,
+          "pairOrders": [
+            7,
+            2
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            6
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 55,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        }
+      ]
+    },
+    {
+      "q": 9,
+      "p": 3,
+      "f": 2,
+      "k": 4,
+      "groupName": "B_9",
+      "order": 36,
+      "autOrder": 144,
+      "numOrbits": 3,
+      "totalMSGS": "144",
+      "caseSplit": {
+        "Case_I": 1,
+        "Subcase_IIa": 1,
+        "Subcase_IIb": 1
+      },
+      "nonBipOrbits": 2,
+      "nonBipHC": 2,
+      "bipOrbits": 1,
+      "bipHL": 1,
+      "totalVerifiedPaths": 37,
+      "allPass": true,
+      "elapsedMs": 4,
+      "orbits": [
+        {
+          "oid": 0,
+          "caseType": "Subcase_IIa",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            4,
+            4
+          ],
+          "isBip": true,
+          "sBar": [
+            1,
+            3
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 4,
+          "stabTargetOrbits": 5,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 1,
+          "caseType": "Subcase_IIb",
+          "degree": 3,
+          "rank": 2,
+          "pairOrders": [
+            4,
+            2
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            2,
+            3
+          ],
+          "sBarDeg": 3,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 20,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 2,
+          "caseType": "Case_I",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            4,
+            3
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            3
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 4,
+          "stabTargetOrbits": 12,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        }
+      ]
+    },
+    {
+      "q": 16,
+      "p": 2,
+      "f": 4,
+      "k": 15,
+      "groupName": "B_16",
+      "order": 240,
+      "autOrder": 960,
+      "numOrbits": 9,
+      "totalMSGS": "6720",
+      "caseSplit": {
+        "Case_I": 2,
+        "Subcase_IIa": 1,
+        "Subcase_IIb": 6
+      },
+      "nonBipOrbits": 9,
+      "nonBipHC": 9,
+      "bipOrbits": 0,
+      "bipHL": 0,
+      "totalVerifiedPaths": 1697,
+      "allPass": true,
+      "elapsedMs": 3813,
+      "orbits": [
+        {
+          "oid": 0,
+          "caseType": "Subcase_IIa",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            15,
+            15
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            14
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 127,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 1,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            15,
+            15
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            2,
+            13,
+            14
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 239,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 2,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            15,
+            15
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            4,
+            11,
+            14
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 125,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 3,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            15,
+            5
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            3,
+            12,
+            14
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 239,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 4,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            15,
+            5
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            6,
+            9,
+            14
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 239,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 5,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            15,
+            3
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            5,
+            10,
+            14
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 239,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 6,
+          "caseType": "Case_I",
+          "degree": 3,
+          "rank": 2,
+          "pairOrders": [
+            15,
+            2
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            14
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 239,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 7,
+          "caseType": "Case_I",
+          "degree": 5,
+          "rank": 3,
+          "pairOrders": [
+            5,
+            3,
+            2
+          ],
+          "isBip": false,
+          "sBar": [
+            3,
+            5,
+            10,
+            12
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": false,
+          "stabOrder": 2,
+          "stabTargetOrbits": 125,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 8,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            5,
+            3
+          ],
+          "isBip": false,
+          "sBar": [
+            3,
+            5,
+            10,
+            12
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": false,
+          "stabOrder": 2,
+          "stabTargetOrbits": 125,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        }
+      ]
+    },
+    {
+      "q": 25,
+      "p": 5,
+      "f": 2,
+      "k": 12,
+      "groupName": "B_25",
+      "order": 300,
+      "autOrder": 1200,
+      "numOrbits": 13,
+      "totalMSGS": "9600",
+      "caseSplit": {
+        "Case_I": 3,
+        "Subcase_IIa": 1,
+        "Subcase_IIb": 9
+      },
+      "nonBipOrbits": 10,
+      "nonBipHC": 10,
+      "bipOrbits": 3,
+      "bipHL": 3,
+      "totalVerifiedPaths": 2170,
+      "allPass": true,
+      "elapsedMs": 886,
+      "orbits": [
+        {
+          "oid": 0,
+          "caseType": "Subcase_IIa",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            12,
+            12
+          ],
+          "isBip": true,
+          "sBar": [
+            1,
+            11
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 78,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 1,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            12,
+            12
+          ],
+          "isBip": true,
+          "sBar": [
+            1,
+            5,
+            7,
+            11
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 80,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 2,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            12,
+            6
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            2,
+            10,
+            11
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 299,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 3,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            12,
+            4
+          ],
+          "isBip": true,
+          "sBar": [
+            1,
+            3,
+            9,
+            11
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 150,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 4,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            12,
+            3
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            4,
+            8,
+            11
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 299,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 5,
+          "caseType": "Subcase_IIb",
+          "degree": 3,
+          "rank": 2,
+          "pairOrders": [
+            12,
+            2
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            6,
+            11
+          ],
+          "sBarDeg": 3,
+          "hasCkGen": true,
+          "stabOrder": 1,
+          "stabTargetOrbits": 299,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 6,
+          "caseType": "Case_I",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            12,
+            5
+          ],
+          "isBip": false,
+          "sBar": [
+            1,
+            11
+          ],
+          "sBarDeg": 2,
+          "hasCkGen": true,
+          "stabOrder": 2,
+          "stabTargetOrbits": 155,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 7,
+          "caseType": "Subcase_IIb",
+          "degree": 5,
+          "rank": 3,
+          "pairOrders": [
+            6,
+            4,
+            2
+          ],
+          "isBip": false,
+          "sBar": [
+            2,
+            3,
+            6,
+            9,
+            10
+          ],
+          "sBarDeg": 5,
+          "hasCkGen": false,
+          "stabOrder": 2,
+          "stabTargetOrbits": 159,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 8,
+          "caseType": "Case_I",
+          "degree": 6,
+          "rank": 3,
+          "pairOrders": [
+            6,
+            5,
+            4
+          ],
+          "isBip": false,
+          "sBar": [
+            2,
+            3,
+            9,
+            10
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": false,
+          "stabOrder": 4,
+          "stabTargetOrbits": 87,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 9,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            6,
+            4
+          ],
+          "isBip": false,
+          "sBar": [
+            2,
+            3,
+            9,
+            10
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": false,
+          "stabOrder": 2,
+          "stabTargetOrbits": 159,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 10,
+          "caseType": "Subcase_IIb",
+          "degree": 5,
+          "rank": 3,
+          "pairOrders": [
+            4,
+            3,
+            2
+          ],
+          "isBip": false,
+          "sBar": [
+            3,
+            4,
+            6,
+            8,
+            9
+          ],
+          "sBarDeg": 5,
+          "hasCkGen": false,
+          "stabOrder": 2,
+          "stabTargetOrbits": 159,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 11,
+          "caseType": "Case_I",
+          "degree": 6,
+          "rank": 3,
+          "pairOrders": [
+            5,
+            4,
+            3
+          ],
+          "isBip": false,
+          "sBar": [
+            3,
+            4,
+            8,
+            9
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": false,
+          "stabOrder": 4,
+          "stabTargetOrbits": 87,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        },
+        {
+          "oid": 12,
+          "caseType": "Subcase_IIb",
+          "degree": 4,
+          "rank": 2,
+          "pairOrders": [
+            4,
+            3
+          ],
+          "isBip": false,
+          "sBar": [
+            3,
+            4,
+            8,
+            9
+          ],
+          "sBarDeg": 4,
+          "hasCkGen": false,
+          "stabOrder": 2,
+          "stabTargetOrbits": 159,
+          "fullHCorHL": true,
+          "bridgeEndpointSpliceable": true,
+          "failedTargets": [],
+          "detCaseI": null
+        }
+      ]
+    }
+  ],
+  "largeCaseI": [
+    {
+      "p": 23,
+      "k": 11,
+      "needCosets": 6,
+      "fullCosetsCount": 10,
+      "fullCosets": [
+        1,
+        10,
+        2,
+        9,
+        3,
+        8,
+        4,
+        7,
+        5,
+        6
+      ],
+      "satisfiesLemma21": true,
+      "totalPathsBuilt": 230,
+      "totalPathsVerified": 230,
+      "elapsedMs": 50
+    },
+    {
+      "p": 29,
+      "k": 14,
+      "needCosets": 8,
+      "fullCosetsCount": 13,
+      "fullCosets": [
+        1,
+        13,
+        2,
+        12,
+        3,
+        11,
+        4,
+        10,
+        5,
+        9,
+        6,
+        8,
+        7
+      ],
+      "satisfiesLemma21": true,
+      "totalPathsBuilt": 377,
+      "totalPathsVerified": 377,
+      "elapsedMs": 158
+    }
+  ],
+  "detIIaEven": [
+    {
+      "p": 13,
+      "k": 6,
+      "verifiedRight": 13,
+      "verifiedLeft": 13,
+      "totalVerified": 26,
+      "elapsedMs": 3
+    },
+    {
+      "p": 17,
+      "k": 8,
+      "verifiedRight": 17,
+      "verifiedLeft": 17,
+      "totalVerified": 34,
+      "elapsedMs": 6
+    },
+    {
+      "p": 29,
+      "k": 14,
+      "verifiedRight": 29,
+      "verifiedLeft": 29,
+      "totalVerified": 58,
+      "elapsedMs": 107
+    },
+    {
+      "p": 37,
+      "k": 18,
+      "verifiedRight": 37,
+      "verifiedLeft": 37,
+      "totalVerified": 74,
+      "elapsedMs": 507
+    }
+  ],
+  "detPrimePowerUnipotent": [
+    {
+      "q": 8,
+      "p": 2,
+      "f": 3,
+      "k": 7,
+      "order": 56,
+      "degree": 5,
+      "totalChecked": 48,
+      "totalPassed": 48,
+      "allPassed": true,
+      "elapsedMs": 4
+    },
+    {
+      "q": 9,
+      "p": 3,
+      "f": 2,
+      "k": 4,
+      "order": 36,
+      "degree": 6,
+      "totalChecked": 27,
+      "totalPassed": 27,
+      "allPassed": true,
+      "elapsedMs": 1
+    },
+    {
+      "q": 16,
+      "p": 2,
+      "f": 4,
+      "k": 15,
+      "order": 240,
+      "degree": 6,
+      "totalChecked": 224,
+      "totalPassed": 224,
+      "allPassed": true,
+      "elapsedMs": 58
+    },
+    {
+      "q": 25,
+      "p": 5,
+      "f": 2,
+      "k": 12,
+      "order": 300,
+      "degree": 6,
+      "totalChecked": 275,
+      "totalPassed": 275,
+      "allPassed": true,
+      "elapsedMs": 286
+    }
+  ],
+  "summary": {
+    "grandOrbits": 62,
+    "grandPaths": 6909,
+    "grandAllPass": true
+  }
+}
